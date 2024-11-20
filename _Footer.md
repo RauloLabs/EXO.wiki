@@ -5,4 +5,4 @@
 	https://learn.microsoft.com/en-us/purview/enable-autoexpanding-archiving
 	
 	All QA included here:
-	https://techcommunity.microsoft.com/blog/exchange/office-365-auto-expanding-archives-faq/607784
+	https://techcommunity.microsoft.com/blog/exchange/office-365-auto-expanding-archives-faq/607784 
