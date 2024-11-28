@@ -448,12 +448,12 @@ TAG, for example move to archive after 60 days.</span></p>
 recoverable items folder tag (know as well as dumpster):</span></p>
 
 <p class=MsoNormal><b><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>=================================================================================================================</span></i></b></p>
+font-family:"Calibri",sans-serif'>========================================================================</span></i></b></p>
 
 <p class=MsoNormal><b><i><span lang=EN-GB style='font-size:14.0pt;line-height:
 107%;font-family:"Calibri",sans-serif'>Message ID: MC288630</span></i></b></p>
 
-<p class=MsoNormal><i><span lang=EN-GB style='font-size:14.0pt;line-height:
+<p class=MsoNormal><i><span lang=EN-GB style='font-size:140.0pt;line-height:
 107%;font-family:"Calibri",sans-serif'>Published date: 01/10/2021</span></i></p>
 
 <p class=MsoNormal><i><span lang=EN-GB style='font-size:14.0pt;line-height:
@@ -507,7 +507,7 @@ href="https://techcommunity.microsoft.com/t5/public-sector-blog/october-2021-mic
 lang=EN-GB>https://techcommunity.microsoft.com/t5/public-sector-blog/october-2021-microsoft-365-us-public-sector-roadmap-newsletter/ba-p/2843419</span></i></a></span></p>
 
 <p class=MsoNormal><b><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>===============================================================================================================</span></i></b></p>
+font-family:"Calibri",sans-serif'>========================================================================</span></i></b></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>$mailbox = Get-Mailbox mbx1</span></p>
