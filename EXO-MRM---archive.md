@@ -97,8 +97,9 @@ TotalItemSize,TotalDeletedItemSize #For achive -Achive</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=666 height=142 id="Picture 42"
-src="Dumpster_files/image001.jpg"
-alt="A screenshot of a computer error&#10;&#10;Description automatically generated"></span></p>
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/0dd61274-9156-4b4b-a31e-fb96adf4ed0f">
+
+
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -112,8 +113,8 @@ TotalItemSize,TotalDeletedItemSize #For achive -Achive</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=664 height=112 id="Picture 41"
-src="Dumpster_files/image002.jpg"
-alt="A screen shot of a computer&#10;&#10;Description automatically generated"></span></p>
+<img width="498" alt="image" src="https://github.com/user-attachments/assets/d0f045bf-79fa-40f1-ba20-dbee8b03b7d5">
+
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -123,8 +124,7 @@ font-family:"Calibri",sans-serif'>1.TotalDeletedItemSize and TotalItemSize???</s
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=149 height=122 id="Picture 40"
-src="Dumpster_files/image003.jpg"
-alt="A person looking at the camera&#10;&#10;Description automatically generated"></span></p>
+<img width="112" alt="image" src="https://github.com/user-attachments/assets/660c92fd-e3cb-4f0b-bbdd-5d4679df48d2">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -175,8 +175,7 @@ and items in this folder are retained indefinitely.</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=881 height=238 id="Picture 39"
-src="Dumpster_files/image004.jpg"
-alt="A screenshot of a computer&#10;&#10;Description automatically generated"></span></p>
+<img width="661" alt="image" src="https://github.com/user-attachments/assets/62f079ea-60a3-443e-928a-27d674bd954f">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -206,7 +205,7 @@ href="https://docs.microsoft.com/en-us/exchange/security-and-compliance/recovera
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=745 height=436 id="Picture 38"
-src="Dumpster_files/image005.png" alt="Recoverable Items folder."></span></p>
+<img width="559" alt="image" src="https://github.com/user-attachments/assets/4d78dcef-b2d8-4c55-b527-d17c21f20d13">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -287,8 +286,7 @@ font-family:"Calibri",sans-serif'>How I can check it???</span></b></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=234 height=165 id="Picture 37"
-src="Dumpster_files/image006.jpg"
-alt="A person in a kitchen holding his head&#10;&#10;Description automatically generated"></span></p>
+<img width="176" alt="image" src="https://github.com/user-attachments/assets/0edace30-6b92-47ec-a744-ea2398143a1a">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>From EXO side with those command (Org and ate Mailbox
@@ -299,8 +297,7 @@ level):</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=392 height=517 id="Picture 36"
-src="Dumpster_files/image007.jpg"
-alt="A screenshot of a computer&#10;&#10;Description automatically generated"></span></p>
+<img width="294" alt="image" src="https://github.com/user-attachments/assets/2a47d204-fcff-4d20-b04b-335ded11530c">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
