@@ -3,12 +3,15 @@
 <head>
 <meta http-equiv=Content-Type content="text/html; charset=windows-1252">
 <meta name=Generator content="Microsoft Word 15 (filtered)">
-
+<style>
 <!--
  /* Font Definitions */
  @font-face
 	{font-family:"Cambria Math";
 	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
 @font-face
 	{font-family:Aptos;}
  /* Style Definitions */
@@ -21,7 +24,7 @@
 	font-size:11.0pt;
 	font-family:"Aptos",sans-serif;}
 a:link, span.MsoHyperlink
-	{color:#467111;
+	{color:#467886;
 	text-decoration:underline;}
 .MsoChpDefault
 	{font-size:11.0pt;}
@@ -39,7 +42,7 @@ div.WordSection1
 ul
 	{margin-bottom:0in;}
 -->
-
+</style>
 
 </head>
 
