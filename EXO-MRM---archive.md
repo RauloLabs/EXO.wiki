@@ -310,8 +310,7 @@ font-family:"Calibri",sans-serif'>The most common scenario           ..</span></
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=180 height=189 id="Picture 35"
-src="Dumpster_files/image008.jpg"
-alt="A person standing in front of a sign&#10;&#10;Description automatically generated"></span></p>
+<img width="135" alt="image" src="https://github.com/user-attachments/assets/bb871e8d-e3ad-499b-971c-8585ca4d1dbf">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -326,8 +325,7 @@ href="https://compliance.microsoft.com/informationgovernance">https://compliance
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=909 height=387 id="Picture 34"
-src="Dumpster_files/image009.jpg"
-alt="A screenshot of a computer&#10;&#10;Description automatically generated"></span></p>
+<img width="682" alt="image" src="https://github.com/user-attachments/assets/6570d54e-acf3-468c-afeb-fc688c5eb551">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -353,8 +351,7 @@ alt="A screenshot of a computer&#10;&#10;Description automatically generated"></
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=1150 height=462 id="Picture 33"
-src="Dumpster_files/image010.jpg"
-alt="A screenshot of a computer&#10;&#10;Description automatically generated"></span></p>
+<img width="863" alt="image" src="https://github.com/user-attachments/assets/e1c5410c-067e-4e62-b241-f6a78f5b4ec8">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -369,7 +366,7 @@ href="https://learn.microsoft.com/en-us/purview/ediscovery-identify-a-hold-on-an
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=1012 height=120 id="Picture 32"
-src="Dumpster_files/image011.jpg"></span></p>
+<img width="759" alt="image" src="https://github.com/user-attachments/assets/f9e0a076-73d7-4427-8719-7856165bbdfb">
 
 <p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
 font-family:"Calibri",sans-serif'>How impacted this on the mailbox
@@ -377,8 +374,7 @@ quota???????????????????</span></b></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=133 height=127 id="Picture 31"
-src="Dumpster_files/image012.jpg"
-alt="A person looking at the camera&#10;&#10;Description automatically generated"></span></p>
+<img width="100" alt="image" src="https://github.com/user-attachments/assets/3522787e-98b0-4289-a684-301aa4d98161">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>Let's keep working with our friend MBX1 and let see how
@@ -386,8 +382,7 @@ the quota changed after to apply the policy:</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=816 height=138 id="Picture 30"
-src="Dumpster_files/image013.jpg"
-alt="A screenshot of a computer&#10;&#10;Description automatically generated"></span></p>
+<img width="612" alt="image" src="https://github.com/user-attachments/assets/a7bf9b08-5447-41ab-8692-3681146ffe5b">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -406,8 +401,7 @@ and what 's is the next????????????</span></b></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=259 height=172 id="Picture 29"
-src="Dumpster_files/image014.jpg"
-alt="A large load of goods on a cargo plane&#10;&#10;Description automatically generated with medium confidence"></span></p>
+<img width="194" alt="image" src="https://github.com/user-attachments/assets/926d28ec-1d2d-4554-be50-5d1cb6cb447e">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>Is important to mentioned that MRM is not the same than
@@ -422,8 +416,7 @@ data retention and preservation.</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=300 height=117 id="Picture 28"
-src="Dumpster_files/image015.jpg"
-alt="A screenshot of a computer&#10;&#10;Description automatically generated"></span></p>
+<img width="225" alt="image" src="https://github.com/user-attachments/assets/edf843f5-81d6-4b55-85c3-6656dd8d51df">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -434,16 +427,14 @@ that will be happened:</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=902 height=212 id="Picture 27"
-src="Dumpster_files/image016.jpg"
-alt="A computer screen with white text&#10;&#10;Description automatically generated"></span></p>
+<img width="677" alt="image" src="https://github.com/user-attachments/assets/037d8300-29c1-445d-a939-5596f518619c">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=868 height=452 id="Picture 26"
-src="Dumpster_files/image017.png"
-alt="A diagram of a mailbox&#10;&#10;Description automatically generated"></span></p>
+<img width="416" alt="image" src="https://github.com/user-attachments/assets/c8624b32-c286-4d0d-9122-295c52a2c15b">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -534,7 +525,7 @@ name,RetentionAction,RetentionEnabled,type</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=475 height=345 id="Picture 25"
-src="Dumpster_files/image018.png"></span></p>
+<img width="233" alt="image" src="https://github.com/user-attachments/assets/a77a1f7c-c2fb-449b-b528-990a47a74bd9">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -575,8 +566,7 @@ need time)!!</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=247 height=129 id="Picture 24"
-src="Dumpster_files/image019.jpg"
-alt="A race car on a track&#10;&#10;Description automatically generated"></span></p>
+<img width="185" alt="image" src="https://github.com/user-attachments/assets/53205aa5-a32d-4c9c-88f4-7cc136ed02d1">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
@@ -586,8 +576,7 @@ font-family:"Calibri",sans-serif'>Regarding hold and MRM:</span></b></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=552 height=103 id="Picture 23"
-src="Dumpster_files/image020.jpg"
-alt="A close up of a text&#10;&#10;Description automatically generated"></span></p>
+<img width="414" alt="image" src="https://github.com/user-attachments/assets/d8c7c27d-66bd-418d-a625-2ba773e76d25">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><a
@@ -606,8 +595,7 @@ and extra space is added on RecoverableItemsQuota</span></p>
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'><img border=0 width=843 height=341 id="Picture 22"
-src="Dumpster_files/image021.png"
-alt="A screenshot of a computer program&#10;&#10;Description automatically generated"></span></p>
+<img width="407" alt="image" src="https://github.com/user-attachments/assets/81ab7908-4f01-432f-8170-9359d144ddef">
 
 <p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
 "Calibri",sans-serif'>&nbsp;</span></p>
