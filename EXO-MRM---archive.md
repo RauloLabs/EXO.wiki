@@ -1,635 +1,152 @@
-<html>
-
-<head>
-<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
-<meta name=Generator content="Microsoft Word 15 (filtered)">
-
-<!--
- /* Font Definitions */
- @font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
-@font-face
-	{font-family:Aptos;}
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin-top:0in;
-	margin-right:0in;
-	margin-bottom:8.0pt;
-	margin-left:0in;
-	line-height:107%;
-	font-size:11.0pt;
-	font-family:"Aptos",sans-serif;}
-a:link, span.MsoHyperlink
-	{color:#467886;
-	text-decoration:underline;}
-.MsoChpDefault
-	{font-size:11.0pt;}
-.MsoPapDefault
-	{margin-bottom:8.0pt;
-	line-height:107%;}
-@page WordSection1
-	{size:8.5in 11.0in;
-	margin:1.0in 1.0in 1.0in 1.0in;}
-div.WordSection1
-	{page:WordSection1;}
- /* List Definitions */
- ol
-	{margin-bottom:0in;}
-ul
-	{margin-bottom:0in;}
--->
-
-
-</head>
-
-<body lang=EN-US link="#467886" vlink="#96607D" style='word-wrap:break-word'>
-
-<div class=WordSection1>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>==========================================================</span></p>
-
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Disclaimer</span></b></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>The content presented in this wiki is derived from
-Microsoft's public documentation and is intended solely for the purpose of
-assisting others in understanding complex scenarios. While we strive to ensure
-the accuracy and relevance of the information, there are no guarantees or
-warranties regarding its completeness or applicability to specific situations.
-The information is provided &quot;as is&quot; and is meant to serve as a
-helpful resource, not as a definitive guide. Users are encouraged to consult official
-Microsoft documentation and other authoritative sources for comprehensive
-guidance.</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>==========================================================</span></p>
-
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Exchange mailbox quota Full :(</span></b></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>There are many configuration related with this topic and
-we'll covered this on this document.</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Out of the box, the mailbox quota is 100Gbs for E5 uses,
-all limits are documented in this link:</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><a
-href="https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#mailbox-folder-limits-1">https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#mailbox-folder-limits-1</a></span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>And there is an easy way to check this:</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Get-MailboxStatistics mbx1 | fl
-TotalItemSize,TotalDeletedItemSize #For achive -Achive</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=666 height=142 id="Picture 42"
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/0dd61274-9156-4b4b-a31e-fb96adf4ed0f">
-
+<p>==========================================================<br><strong>Disclaimer:</strong><br>The content presented in this wiki is derived from Microsoft's public documentation and is intended solely for the purpose of assisting others in understanding complex scenarios. While we strive to ensure the accuracy and relevance of the information, there are no guarantees or warranties regarding its completeness or applicability to specific situations. The information is provided "as is" and is meant to serve as a helpful resource, not as a definitive guide. Users are encouraged to consult official Microsoft documentation and other authoritative sources for comprehensive guidance.<br>==========================================================</p>
 
+# Exchange mailbox quota Full :(
+There are many configuration related with this topic and we'll covered this on this document.
+Out of the box, the mailbox quota is 100Gbs for E5 uses, all limits are documented in this link:
+https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#mailbox-folder-limits-1
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>And to see the content:</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Get-MailboxStatistics mbx1 | fl
-TotalItemSize,TotalDeletedItemSize #For achive -Achive</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=664 height=112 id="Picture 41"
-<img width="498" alt="image" src="https://github.com/user-attachments/assets/d0f045bf-79fa-40f1-ba20-dbee8b03b7d5">
-
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>1.TotalDeletedItemSize and TotalItemSize???</span></b></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=149 height=122 id="Picture 40"
-<img width="112" alt="image" src="https://github.com/user-attachments/assets/660c92fd-e3cb-4f0b-bbdd-5d4679df48d2">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<ul style='margin-top:0in' type=disc>
- <li class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-     font-family:"Calibri",sans-serif'>TotalItemSize</span></b><span
-     style='font-size:14.0pt;line-height:107%;font-family:"Calibri",sans-serif'>&nbsp;and&nbsp;<b>ItemCount</b>&nbsp;&nbsp;&nbsp;These
-     values indicate the size and number of items currently in the mailbox. The
-     value of&nbsp;<i>TotalItemSize</i>&nbsp;is the size of the mailbox. This
-     value is compared to the mailbox quotas that are configured on the
-     mailbox.</span></li>
- <li class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-     font-family:"Calibri",sans-serif'>TotalDeletedItemSize</span></b><span
-     style='font-size:14.0pt;line-height:107%;font-family:"Calibri",sans-serif'>&nbsp;and&nbsp;<b>DeletedItemCount</b>&nbsp;&nbsp;&nbsp;These
-     values don't indicated the size and number of<u> items in the Deleted
-     Items folder</u>. Instead, they indicate the size and number of items in
-     the hidden Recoverable Items folder in the mailbox. The Recoverable Items
-     folder is also known as the&nbsp;<i>dumpster</i>. Items enter the
-     Recoverable Items folder in one of the following ways:</span></li>
- <li class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-     "Calibri",sans-serif'>Deleting items from the Deleting Items folder.</span></li>
- <li class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-     "Calibri",sans-serif'>Using&nbsp;<b>Shift+Delete</b>&nbsp;to permanently
-     delete mailbox items.</span></li>
-</ul>
+And there is an easy way to check this:
+```PowerShell
+Get-MailboxStatistics mbx1 | fl TotalItemSize,TotalDeletedItemSize #For achive -Achive
+```
+![image](https://github.com/user-attachments/assets/82bd3e2e-7409-42ae-8197-9c87767d76be)
+And to see the content:
+```PowerShell
+Get-MailboxStatistics mbx1 | fl TotalItemSize,TotalDeletedItemSize #For achive -Achive
+```
+![image](https://github.com/user-attachments/assets/4d31fdc6-1ff4-4605-a0ad-a99b2579e913)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+## 1.TotalDeletedItemSize and TotalItemSize???
+![image](https://github.com/user-attachments/assets/d81f541d-d04f-4e43-bc5c-fab85555c0f6)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>The size of the Recoverable Items folder isn't counted in
-the size of the mailbox. The Recoverable Items folder has its own separate and
-unconfigurable quotas that are set by the mailbox plan that's assigned to the
-mailbox. These quotas are the&nbsp;<i>RecoverableItemsQuota</i>&nbsp;and
-the&nbsp;<i>RecoverableItemsWarningQuota</i>.</span></p>
+**TotalItemSize and ItemCount:**These values indicate the size and number of items currently in the mailbox. The value of TotalItemSize is the size of the mailbox. This value is compared to the mailbox quotas that are configured on the mailbox.
 
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Note</span></b><span style='font-size:14.0pt;
-line-height:107%;font-family:"Calibri",sans-serif'>&nbsp;&nbsp;&nbsp;Items in
-the Recoverable Items folder are retained for 14 days by default and then
-purged by Microsoft Exchange. In Microsoft Office 365 for enterprises, when a
-mailbox is put on litigation hold, the Recoverable Items folder isn't purged
-and items in this folder are retained indefinitely.</span></p>
+**TotalDeletedItemSize and DeletedItemCount **:These values don't indicated the size and number of items in the Deleted Items folder. Instead, they indicate the size and number of items in the hidden Recoverable Items folder in the mailbox. The Recoverable Items folder is also known as the dumpster. Items enter the Recoverable Items folder in one of the following ways:
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+Deleting items from the Deleting Items folder.
+Using **Shift+Delete **to permanently delete mailbox items.
+	 
+The size of the Recoverable Items folder isn't counted in the size of the mailbox. The Recoverable Items folder has its own separate and unconfigurable quotas that are set by the mailbox plan that's assigned to the mailbox. These quotas are the RecoverableItemsQuota and the RecoverableItemsWarningQuota.
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=881 height=238 id="Picture 39"
-<img width="661" alt="image" src="https://github.com/user-attachments/assets/62f079ea-60a3-443e-928a-27d674bd954f">
+**Note:**
+<p>Items in the Recoverable Items folder are retained for 14 days by default and then purged by Microsoft Exchange. In Microsoft Office 365 for enterprises, <mark>when a mailbox is put on litigation hold, the Recoverable Items folder isn't purged and items in this folder are retained indefinitely.</mark></p>
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+![image](https://github.com/user-attachments/assets/eb10e561-eb5d-4fc1-a40a-b47463f888d2)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Add and important information that not mentioned before:</span></p>
+Add and important information that not mentioned before:
+<p><mark>The mailbox size that the user sees isn't the actual size because it doesn't include the Recoverable Items folder</mark>. This folder isn't visible to users.</p>
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>The mailbox size that the user sees isn't the actual size
-<b>because it doesn't include the Recoverable</b>&nbsp;Items folder. This
-folder isn't visible to users.</span></p>
+https://docs.microsoft.com/en-us/office365/troubleshoot/archive-mailboxes/mailbox-full-warning-though-not-reached-quota 
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><a
-href="https://docs.microsoft.com/en-us/office365/troubleshoot/archive-mailboxes/mailbox-full-warning-though-not-reached-quota">https://docs.microsoft.com/en-us/office365/troubleshoot/archive-mailboxes/mailbox-full-warning-though-not-reached-quota</a>
-</span></p>
+<p>Recoverable Items folder in Exchange Online<br>
+<a href="https://docs.microsoft.com/en-us/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder">https://docs.microsoft.com/en-us/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder</a>
+</p>
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Recoverable Items folder in Exchange Online</span></p>
+![image](https://github.com/user-attachments/assets/d1d07722-0d02-4604-857f-5c8cac25dba0)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><a
-href="https://docs.microsoft.com/en-us/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder">https://docs.microsoft.com/en-us/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder</a></span></p>
+## 2.Archive Mailbox and auto expand archive + Hold ??? MMM to many things ;)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+In base of this parameters (add remove enable or disabled), the quota will be change in a different ways.
+	
+Let's first address Hold, and first the meaning:
+	
+Here's a brief summary of the difference between Legal Hold and Litigation Hold in Exchange Online:
+	
+**Litigation Hold:**
+Preserves all mailbox items unconditionally.
+Can be set for a specific duration or indefinitely.
+Applies to the entire mailbox without granular control.
+**In-Place Hold:**
+Preserves items based on query parameters.
+Allows for multiple holds with different criteria.
+Can be set for a specific duration or indefinitely.
+	
+In essence, Litigation Hold is a blanket hold on all mailbox items, while In-Place Hold is more flexible and allows for targeted preservation based on specific conditions. Both can be used simultaneously to meet different eDiscovery needs.
+	
+In both cases is for Audit proposes, **_in NOT a backup solution ;), and many administrators confound this._**
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=745 height=436 id="Picture 38"
-<img width="559" alt="image" src="https://github.com/user-attachments/assets/4d78dcef-b2d8-4c55-b527-d17c21f20d13">
+## How I can check it???
+![image](https://github.com/user-attachments/assets/d4f204de-eaa4-4d28-93b1-b2d630acd6bf)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+From EXO side with those command (Org and ate Mailbox level):
 
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>2.Archive Mailbox and auto expand archive +
-Hold ??? MMM to many things ;)</span></b></p>
+![image](https://github.com/user-attachments/assets/cb77e3e1-f4c5-4474-a0b9-7e64afc3789c)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>In base of this parameters (add remove enable or
-disabled), the quota will be change in a different ways.</span></p>
+**The most common scenario……………………………..**
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+![image](https://github.com/user-attachments/assets/4bce2465-eecd-4a6c-84a5-8b1b808694da)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Let's first address Hold, and first the meaning:</span></p>
+In base of experience, many companies set a legal hold at Org level from compliance portal (https://compliance.microsoft.com/informationgovernance)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+![image](https://github.com/user-attachments/assets/f40d4e91-f73b-449a-8beb-ed8208f91332)
 
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Here's a brief summary of the difference
-between Legal Hold and Litigation Hold in Exchange Online:</span></i></p>
+```PowerShell
+#Retention Policy
+Connect-IPPSSession
+Get-RetentionCompliancePolicy -DistributionDetail -RetentionRuleTypes | fl *name*,identity,ExchangeObjectId,*rule*,*Location
+Get-OrganizationConfig | fl *hold*
+```
+![image](https://github.com/user-attachments/assets/ef1ffd2e-0c29-49be-9940-ba77f15c32af)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
 
-<p class=MsoNormal><b><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Litigation Hold:</span></i></b></p>
+mbx26b57bf3775645ae84efebfae8637b1a:_**3**_  >>>>> what's mean this number :3 at th end of the policy???
+https://learn.microsoft.com/en-us/purview/ediscovery-identify-a-hold-on-an-exchange-online-mailbox?view=o365-worldwide#understanding-the-format-of-the-inplaceholds-value-for-retention-policies
 
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Preserves all mailbox items unconditionally.</span></i></p>
+![image](https://github.com/user-attachments/assets/0a7d7a9b-536f-4c99-80fb-673a19f68ee0)
 
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Can be set for a specific duration or
-indefinitely.</span></i></p>
+## How impacted this on the mailbox quota???????????????????
 
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Applies to the entire mailbox without
-granular control.</span></i></p>
+![image](https://github.com/user-attachments/assets/57eeaf0e-1455-4df6-9ae4-d95afd175575)
 
-<p class=MsoNormal><b><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>In-Place Hold:</span></i></b></p>
+Let's keep working with our friend MBX1 and let see how the quota changed after to apply the policy:
 
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Preserves items based on query parameters.</span></i></p>
+![image](https://github.com/user-attachments/assets/0526b6df-a374-43d2-8b07-c9139f893adb)
 
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Allows for multiple holds with different
-criteria.</span></i></p>
+As you can see, an extra 70GB has been added , and he reason why is inside of this folder an subfolders we'll save data related to audit (Point1)
 
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Can be set for a specific duration or
-indefinitely.</span></i></p>
+## 3.Move items to archive (MRM),an mailbox full and what 's is the next????????????
+![image](https://github.com/user-attachments/assets/f3bb100d-a74c-4417-a0c5-09f045c382bd)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+Is important to mentioned that MRM is not the same than retention compliance policy.
+**MRM Exchange Policies** manage email lifecycle within Exchange using retention tags and policies, while **Compliance Retention** Policies apply across Microsoft 365 services for data retention and preservation.
 
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>In essence, Litigation Hold is a blanket hold
-on all mailbox items, while In-Place Hold is more flexible and allows for
-targeted preservation based on specific conditions. Both can be used
-simultaneously to meet different eDiscovery needs.</span></i></p>
+![image](https://github.com/user-attachments/assets/e362b04f-d311-4da4-90d8-9cc561ae0c57)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+After to enable the archive for our friend MBX1, this that will be happened:
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'> In both cases is for Audit proposes, in NOT a backup
-solution ;), and many administrators confound this.</span></p>
+![image](https://github.com/user-attachments/assets/723e09f9-bb59-4188-bafc-92ea0a27db01)
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+![image](https://github.com/user-attachments/assets/eb612956-3d6a-4c45-a026-fdc4a8b57fe0)
 
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>How I can check it???</span></b></p>
+<p>The process number (1) is defined by mailbox MRM policy TAG, for example move to archive after 60 days.<br>
+The process number (2), is more complex, and related with recoverable items folder tag (know as well as dumpster):</p>
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=234 height=165 id="Picture 37"
-<img width="176" alt="image" src="https://github.com/user-attachments/assets/0edace30-6b92-47ec-a744-ea2398143a1a">
+===============================================================
+Message ID: MC288630
+Published date: 01/10/2021
+Category: Stay informed
+Tags: Admin impact
+	
+We are rolling out an update which will automatically move any mailbox items preserved in the “Purges”, “Versions”, and “Discovery Holds” folders in the primary mailbox to the archive mailbox daily. Customers will no longer be required to create separate policies for archiving email content in the “Recoverable Items” folders mentioned. Once this change finishes rolling out, the existing archiving policies created by customers for these folders will be ignored. This change does not impact the “Deletions” folder which is also part of the “Recoverable items” folder.
+	
+[When this will happen:]
+We will begin rolling out this in mid-October and expect to complete it by end of October.
+	
+[How this will affect your organization:]
+When this feature rolls out, the mailbox items in the “Purges”, “Versions”, and **“Discovery Holds”** folders of the “Recoverable Items” folder will **start moving to the archive mailbox 1 day** after they come into those folders.
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>From EXO side with those command (Org and ate Mailbox
-level):</span></p>
+https://techcommunity.microsoft.com/t5/public-sector-blog/october-2021-microsoft-365-us-public-sector-roadmap-newsletter/ba-p/2843419
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
+===============================================================
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=392 height=517 id="Picture 36"
-<img width="294" alt="image" src="https://github.com/user-attachments/assets/2a47d204-fcff-4d20-b04b-335ded11530c">
+```PowerShell
+$mailbox = Get-Mailbox mbx1
+$tag = Get-RetentionPolicy $mailbox.RetentionPolicy | select -ExpandProperty RetentionPolicyTagLinks
+$tag | Get-RetentionPolicyTag | fl name,RetentionAction,RetentionEnabled,type
+```
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
 
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>The most common scenario           ..</span></b></p>
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=180 height=189 id="Picture 35"
-<img width="135" alt="image" src="https://github.com/user-attachments/assets/bb871e8d-e3ad-499b-971c-8585ca4d1dbf">
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
 
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>In base of experience, many companies set a legal hold at
-Org level from compliance portal (<a
-href="https://compliance.microsoft.com/informationgovernance">https://compliance.microsoft.com/informationgovernance</a>)</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=909 height=387 id="Picture 34"
-<img width="682" alt="image" src="https://github.com/user-attachments/assets/6570d54e-acf3-468c-afeb-fc688c5eb551">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>#Retention Policy</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Connect-IPPSSession</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Get-RetentionCompliancePolicy -DistributionDetail
--RetentionRuleTypes | fl *name*,identity,ExchangeObjectId,*rule*,*Location</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Get-OrganizationConfig | fl *hold*</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=1150 height=462 id="Picture 33"
-<img width="863" alt="image" src="https://github.com/user-attachments/assets/e1c5410c-067e-4e62-b241-f6a78f5b4ec8">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>mbx26b57bf3775645ae84efebfae8637b1a<b>:3</b>  
-&gt;&gt;&gt;&gt;&gt; what's mean this number :3 at th end of the policy???</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><a
-href="https://learn.microsoft.com/en-us/purview/ediscovery-identify-a-hold-on-an-exchange-online-mailbox?view=o365-worldwide#understanding-the-format-of-the-inplaceholds-value-for-retention-policies">https://learn.microsoft.com/en-us/purview/ediscovery-identify-a-hold-on-an-exchange-online-mailbox?view=o365-worldwide#understanding-the-format-of-the-inplaceholds-value-for-retention-policies</a></span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=1012 height=120 id="Picture 32"
-<img width="759" alt="image" src="https://github.com/user-attachments/assets/f9e0a076-73d7-4427-8719-7856165bbdfb">
-
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>How impacted this on the mailbox
-quota???????????????????</span></b></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=133 height=127 id="Picture 31"
-<img width="100" alt="image" src="https://github.com/user-attachments/assets/3522787e-98b0-4289-a684-301aa4d98161">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Let's keep working with our friend MBX1 and let see how
-the quota changed after to apply the policy:</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=816 height=138 id="Picture 30"
-<img width="612" alt="image" src="https://github.com/user-attachments/assets/a7bf9b08-5447-41ab-8692-3681146ffe5b">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>As you can see, an extra 70GB has been added , and he
-reason why is inside of this folder an subfolders we'll save data related to
-audit (Point1)</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>3.Move items to archive (MRM),an mailbox full
-and what 's is the next????????????</span></b></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=259 height=172 id="Picture 29"
-<img width="194" alt="image" src="https://github.com/user-attachments/assets/926d28ec-1d2d-4554-be50-5d1cb6cb447e">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>Is important to mentioned that MRM is not the same than
-retention compliance policy.</span></p>
-
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>MRM Exchange Policies</span></b><span
-style='font-size:14.0pt;line-height:107%;font-family:"Calibri",sans-serif'>
-manage email lifecycle within Exchange using retention tags and policies, while
-<b>Compliance Retention Policies</b> apply across Microsoft 365 services for
-data retention and preservation.</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=300 height=117 id="Picture 28"
-<img width="225" alt="image" src="https://github.com/user-attachments/assets/edf843f5-81d6-4b55-85c3-6656dd8d51df">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>After to enable the archive for our friend MBX1, this
-that will be happened:</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=902 height=212 id="Picture 27"
-<img width="677" alt="image" src="https://github.com/user-attachments/assets/037d8300-29c1-445d-a939-5596f518619c">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=868 height=452 id="Picture 26"
-<img width="416" alt="image" src="https://github.com/user-attachments/assets/c8624b32-c286-4d0d-9122-295c52a2c15b">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>The process number (1) is defined by mailbox MRM policy
-TAG, for example move to archive after 60 days.</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>The process number (2), is more complex, and related with
-recoverable items folder tag (know as well as dumpster):</span></p>
-
-<p class=MsoNormal><b><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>========================================================================</span></i></b></p>
-
-<p class=MsoNormal><b><i><span lang=EN-GB style='font-size:14.0pt;line-height:
-107%;font-family:"Calibri",sans-serif'>Message ID: MC288630</span></i></b></p>
-
-<p class=MsoNormal><i><span lang=EN-GB style='font-size:140.0pt;line-height:
-107%;font-family:"Calibri",sans-serif'>Published date: 01/10/2021</span></i></p>
-
-<p class=MsoNormal><i><span lang=EN-GB style='font-size:14.0pt;line-height:
-107%;font-family:"Calibri",sans-serif'>Category: Stay informed</span></i></p>
-
-<p class=MsoNormal><i><span lang=EN-GB style='font-size:14.0pt;line-height:
-107%;font-family:"Calibri",sans-serif'>Tags: Admin impact</span></i></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><i><span lang=EN-GB style='font-size:14.0pt;line-height:
-107%;font-family:"Calibri",sans-serif'>We are rolling out an update which will <b>automatically
-move any mailbox items preserved in the  Purges ,  Versions , and  Discovery
-Holds  folders in the primary mailbox to the archive mailbox daily</b>.
-Customers will no longer be required to create separate policies for archiving
-email content in the  Recoverable Items  folders mentioned. Once this change
-finishes rolling out, the existing archiving policies created by customers for
-these folders will be ignored. This change does not impact the  Deletions 
-folder which is also part of the  Recoverable items  folder.</span></i></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><i><span lang=EN-GB style='font-size:14.0pt;line-height:
-107%;font-family:"Calibri",sans-serif'>[When this will happen:]</span></i></p>
-
-<p class=MsoNormal><i><span lang=EN-GB style='font-size:14.0pt;line-height:
-107%;font-family:"Calibri",sans-serif'>We will begin rolling out this in
-mid-October and expect to complete it by end of October.</span></i></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><i><span lang=EN-GB style='font-size:14.0pt;line-height:
-107%;font-family:"Calibri",sans-serif'>[How this will affect your
-organization:]</span></i></p>
-
-<p class=MsoNormal><i><span lang=EN-GB style='font-size:14.0pt;line-height:
-107%;font-family:"Calibri",sans-serif'>When this feature rolls out, the mailbox
-items in the  Purges ,  Versions , and  <b>Discovery Holds</b>  folders of the
- Recoverable Items  folder will <b>start moving to the archive mailbox 1 </b>day
-after they come into those folders.</span></i></p>
-
-<p class=MsoNormal><span lang=EN-GB style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span lang=IT style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'><a
-href="https://techcommunity.microsoft.com/t5/public-sector-blog/october-2021-microsoft-365-us-public-sector-roadmap-newsletter/ba-p/2843419"><i><span
-lang=EN-GB>https://techcommunity.microsoft.com/t5/public-sector-blog/october-2021-microsoft-365-us-public-sector-roadmap-newsletter/ba-p/2843419</span></i></a></span></p>
-
-<p class=MsoNormal><b><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>========================================================================</span></i></b></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>$mailbox = Get-Mailbox mbx1</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>$tag = Get-RetentionPolicy $mailbox.RetentionPolicy |
-select -ExpandProperty RetentionPolicyTagLinks</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>$tag | Get-RetentionPolicyTag | fl
-name,RetentionAction,RetentionEnabled,type</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=475 height=345 id="Picture 25"
-<img width="233" alt="image" src="https://github.com/user-attachments/assets/a77a1f7c-c2fb-449b-b528-990a47a74bd9">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>In addition, we have this values (ElcProcessingDisabled
-and RetentionHoldEnabled), depending of the setting will be impacted the MRM
-processing but not :</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><a
-href="https://learn.microsoft.com/en-us/exchange/security-and-compliance/messaging-records-management/mailbox-retention-hold#difference-between-elcprocessingdisabled-and-retentionholdenabled">https://learn.microsoft.com/en-us/exchange/security-and-compliance/messaging-records-management/mailbox-retention-hold#difference-between-elcprocessingdisabled-and-retentionholdenabled</a></span></p>
-
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>However, the Managed Folder Assistant will c<b>ontinue
-to process items in the Recoverable Items folder</b>, including purging expired
-items. So setting&nbsp;ElcProcessingDisabled&nbsp;to&nbsp;True&nbsp;is more
-restrictive and has more consequences than setting the&nbsp;RetentionHoldEnabled&nbsp;property
-to&nbsp;True.</span></i></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>4.Archive + auto expand archive???</span></b></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>I'm not forget previous process 3/4 ;) </span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>The process number (3/4) are directly relate with Auto
-expand archive, remember that the limit of the archive is 1,5TB, <b>but is not
-a simple mailbox, those are a combination of many.</b></span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>All is related with timing (and this is not the F1, this
-need time)!!</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=247 height=129 id="Picture 24"
-<img width="185" alt="image" src="https://github.com/user-attachments/assets/53205aa5-a32d-4c9c-88f4-7cc136ed02d1">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Regarding hold and MRM:</span></b></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=552 height=103 id="Picture 23"
-<img width="414" alt="image" src="https://github.com/user-attachments/assets/d8c7c27d-66bd-418d-a625-2ba773e76d25">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><a
-href="https://learn.microsoft.com/en-us/purview/ediscovery-increase-the-recoverable-quota-for-mailboxes-on-hold">https://learn.microsoft.com/en-us/purview/ediscovery-increase-the-recoverable-quota-for-mailboxes-on-hold</a></span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><b><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>Now put focus and see what happened when
-enable auto expand archive .</span></b></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>As you can see, after to enable the auto expand archive,
-and extra space is added on RecoverableItemsQuota</span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><img border=0 width=843 height=341 id="Picture 22"
-<img width="407" alt="image" src="https://github.com/user-attachments/assets/81ab7908-4f01-432f-8170-9359d144ddef">
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>After you turn on auto-expanding archiving,
-an archive mailbox is converted to an auto-expanding archive when the archive
-mailbox (including the Recoverable Items folder) <u>reaches 90 GB. It can take
-up to 30 days for the additional storage space to be provisioned.</u></span></i></p>
-
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>The storage quota for the user's primary
-archive mailbox is increased by 10 GB (from 100 GB to 110 GB). The archive
-warning quota is also increased by 10 GB (from 90 GB to 100 GB).</span></i></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><a
-href="https://learn.microsoft.com/en-us/purview/enable-autoexpanding-archiving"><i>https://learn.microsoft.com/en-us/purview/enable-autoexpanding-archiving</i></a></span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-<p class=MsoNormal><i><span style='font-size:14.0pt;line-height:107%;
-font-family:"Calibri",sans-serif'>All QA included here:</span></i></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'><a
-href="https://techcommunity.microsoft.com/blog/exchange/office-365-auto-expanding-archives-faq/607784"><i>https://techcommunity.microsoft.com/blog/exchange/office-365-auto-expanding-archives-faq/607784</i></a></span></p>
-
-<p class=MsoNormal><span style='font-size:14.0pt;line-height:107%;font-family:
-"Calibri",sans-serif'>&nbsp;</span></p>
-
-</div>
-
-</body>
-
-</html>
