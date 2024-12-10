@@ -144,7 +144,38 @@ $mailbox = Get-Mailbox mbx1
 $tag = Get-RetentionPolicy $mailbox.RetentionPolicy | select -ExpandProperty RetentionPolicyTagLinks
 $tag | Get-RetentionPolicyTag | fl name,RetentionAction,RetentionEnabled,type
 ```
+![image](https://github.com/user-attachments/assets/e20193d7-dcb6-472e-8603-8c8ef992d500)
 
+In addition, we have this values _(ElcProcessingDisabled and RetentionHoldEnabled)_, depending of the setting will be impacted the MRM processing but not :
+https://learn.microsoft.com/en-us/exchange/security-and-compliance/messaging-records-management/mailbox-retention-hold#difference-between-elcprocessingdisabled-and-retentionholdenabled
+However, the Managed Folder Assistant will **continue to process items in the Recoverable Items folder,** including purging expired items. So setting ElcProcessingDisabled to True is more restrictive and has more consequences than setting the RetentionHoldEnabled property to True.
+
+## 4.Archive + auto expand archive???
+
+<p>I'm not forget previous process 3/4 ;) <BR>The process number (3/4) are directly relate with Auto expand archive, remember that the limit of the archive is 1,5TB, <mark>but is not a simple mailbox, those are a combination of many</mark>.
+<BR>All is related with timing (and this is not the F1, this need time)!!</p>
+
+![image](https://github.com/user-attachments/assets/7a8f5f10-b494-4602-a494-a92c16a6a553)
+
+### Regarding hold and MRM:
+![image](https://github.com/user-attachments/assets/3de3546a-6c13-4a5d-9505-c79b7c0f33db)
+
+https://learn.microsoft.com/en-us/purview/ediscovery-increase-the-recoverable-quota-for-mailboxes-on-hold
+
+**Now put focus and see what happened when enable auto expand archive….**
+As you can see, after to enable the auto expand archive, and extra space is added on RecoverableItemsQuota
+
+![image](https://github.com/user-attachments/assets/0647c2bd-32fc-45c0-8cf9-63a65b4c005f)
+
+
+After you turn on auto-expanding archiving, an archive mailbox is converted to an auto-expanding archive when the archive mailbox (including the Recoverable Items folder) reaches 90 GB. It can take up to 30 days for the additional storage space to be provisioned.
+The storage quota for the user's primary archive mailbox is increased by 10 GB (from 100 GB to 110 GB). The archive warning quota is also increased by 10 GB (from 90 GB to 100 GB).
+
+https://learn.microsoft.com/en-us/purview/enable-autoexpanding-archiving
+	
+<p><strong>All QA included here:</strong><br>
+<a href="https://techcommunity.microsoft.com/blog/exchange/office-365-auto-expanding-archives-faq/607784">https://techcommunity.microsoft.com/blog/exchange/office-365-auto-expanding-archives-faq/607784</a>
+</p>
 
 
 
