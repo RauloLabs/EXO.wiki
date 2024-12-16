@@ -39,14 +39,14 @@ https://mxtoolbox.com/SPFRecordGenerator.aspx
 
 ## Repro in lab:
 
-![image](https://github.com/user-attachments/assets/f8505077-5fca-4d1f-b627-9a5180929515)
+![image](https://github.com/user-attachments/assets/d7441bca-c4ae-4c8b-a468-a1ef41c40157)
+
 ```PowerShell
-   $mbx = read-host "Intruduce the smtp address for the mailbox"
-   get-mailbox $mbx | Set-Mailbox -ForwardingSmtpAddress forwardaddress@contoso.com
-   get-mailbox $mbx | fl ForwardingSmtpAddress,DeliverToMailboxAndForward
+ Set-Mailbox -identity MBX1 -ForwardingSmtpAddress forwardaddress@comain.com
+ get-mailbox mbx1 | fl ForwardingSmtpAddress,DeliverToMailboxAndForward
  ```
 
-## Prerequisites:
+### Prerequisites:
 _{LED=550 5.7.520 Access denied, Your organization does not allow external forwarding. Please contact your administrator for further               assistance._
 
 This is happening as the setting for the Anti-spam outbound policy in the Security center (https://security.microsoft.com/antispam) is set to block Automatic forwarding.
