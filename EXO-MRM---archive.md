@@ -10,6 +10,7 @@ And there is an easy way to check this:
 Get-MailboxStatistics mbx1 | fl TotalItemSize,TotalDeletedItemSize #For achive -Achive
 ```
 ![image](https://github.com/user-attachments/assets/82bd3e2e-7409-42ae-8197-9c87767d76be)
+
 And to see the content:
 ```PowerShell
 Get-MailboxStatistics mbx1 | fl TotalItemSize,TotalDeletedItemSize #For achive -Achive
@@ -19,12 +20,12 @@ Get-MailboxStatistics mbx1 | fl TotalItemSize,TotalDeletedItemSize #For achive -
 ## 1.TotalDeletedItemSize and TotalItemSize???
 ![image](https://github.com/user-attachments/assets/d81f541d-d04f-4e43-bc5c-fab85555c0f6)
 
-**TotalItemSize and ItemCount:**These values indicate the size and number of items currently in the mailbox. The value of TotalItemSize is the size of the mailbox. This value is compared to the mailbox quotas that are configured on the mailbox.
+**TotalItemSize and ItemCount** :These values indicate the size and number of items currently in the mailbox. The value of TotalItemSize is the size of the mailbox. This value is compared to the mailbox quotas that are configured on the mailbox.
 
-**TotalDeletedItemSize and DeletedItemCount **:These values don't indicated the size and number of items in the Deleted Items folder. Instead, they indicate the size and number of items in the hidden Recoverable Items folder in the mailbox. The Recoverable Items folder is also known as the dumpster. Items enter the Recoverable Items folder in one of the following ways:
+**TotalDeletedItemSize and DeletedItemCount** :These values don't indicated the size and number of items in the Deleted Items folder. Instead, they indicate the size and number of items in the hidden Recoverable Items folder in the mailbox. The Recoverable Items folder is also known as the dumpster. Items enter the Recoverable Items folder in one of the following ways:
 
 Deleting items from the Deleting Items folder.
-Using **Shift+Delete **to permanently delete mailbox items.
+Using **_Shift+Delete_** to permanently delete mailbox items.
 	 
 The size of the Recoverable Items folder isn't counted in the size of the mailbox. The Recoverable Items folder has its own separate and unconfigurable quotas that are set by the mailbox plan that's assigned to the mailbox. These quotas are the RecoverableItemsQuota and the RecoverableItemsWarningQuota.
 
