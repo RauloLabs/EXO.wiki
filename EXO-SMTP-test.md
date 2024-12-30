@@ -25,6 +25,10 @@ This procedure has a due date because it is already deprecated, although still a
 
 https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/send-mailmessage?view=powershell-7.4
 
-$credential = Get-Credential
-Send-MailMessage -SmtpServer smtp.office365.com -Port 587 -UseSsl  -From userexo4@contoso.com -To userexo5@contoso.com -Subject "Test Auth Submission from consumer mbx" -Credential $credential -BodyAsHtml "test"
+Here an example:
+```PowerShell
+$msolcred = get-credential
+Send-MailMessage -From smtpuser@contoso.com -To EXOUser2@contoso.com -Subject "SMTP Client Submission PowerShell Test" -Body "SMTP Client Submission." -SmtpServer smtp.office365.com -Credential $msolcred -UseSSL -Port 587 
+```
+
 
