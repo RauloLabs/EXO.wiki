@@ -30,7 +30,7 @@ Here an example:
 $msolcred = get-credential
 Send-MailMessage -From smtpuser@contoso.com -To EXOUser2@contoso.com -Subject "SMTP Client Submission PowerShell Test" -Body "SMTP Client Submission." -SmtpServer smtp.office365.com -Credential $msolcred -UseSSL -Port 587 
 ```
-# How to test with a use authentication?
+# How to test with a user authentication?
 
 ![image](https://github.com/user-attachments/assets/80d41c10-7bb3-417e-8fc8-d22712f0a477)
 
@@ -50,8 +50,80 @@ Install-Module -Name SmtpClientDiag -MinimumVersion 1.4.0.2 -Scope CurrentUser
 
 ### 1  Submit mail without credentials. NOT supported by EXO
 
+Keep in mid the same previous point regarding with basic authentication:
+
 ```PowerShell
 Test-SmtpClientSubmission -From <FromAddress> -To <RecipientAddress> -UseSsl -SmtpServer smtp.contoso.com -Port 25 -Force
 ```
 
 https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365#option-1-authenticate-your-device-or-application-directly-with-a-microsoft-365-or-office-365-mailbox-and-send-mail-using-smtp-auth-client-submission
+
+<p>==========================================================<br>
+
+### 2  Submit mail using legacy authentication.
+
+```PowerShell
+Test-SmtpClientSubmission -From <FromAddress> -To <RecipientAddress> -UseSsl -SmtpServer smtp.contoso.com -Port 587 -Credential <PSCredential>
+```
+
+Repro In lab:
+
+```PowerShell
+$msolcred = get-credential
+Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -UseSsl -SmtpServer smtp.office365.com -Port 587 -Credential $msolcred
+```
+![image](https://github.com/user-attachments/assets/6bd3680c-9cc6-4338-8273-fea040c2c078)
+
+<p>==========================================================<br>
+
+### 3  Submit mail using modern authentication (Delegation Authentication).
+
+```PowerShell
+Test-SmtpClientSubmission -From <FromAddress> -To <RecipientAddress> -UseSsl -SmtpServer smtp.contoso.com -Port 587 -UserName <MailboxSmtp> -ClientId 99111-16f4-4683-aaaaaaaaaaaa -TenantId 1da11111-60dd-4404-8418-aaaaaaaaaaaa
+```
+
+**How to configure the app:**
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure AD - App Registration</title>
+</head>
+<body>
+    <h3>AZURE -- Azure AD - App Registration</h3>
+    <p>We will start by registering a new application in Azure AD.</p>
+    <ol>
+        <li>Open: <a href="https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade/quickStartType~/null/sourceType/Microsoft_AAD_IAM">Azure AD App Registration</a></li>
+        <li>Click on: <strong>+ New registration</strong>.</li>
+        <li>Provide a name for the application to be registered: (for example) <em>SMTP - Auth Code - Readiness</em></li>
+        <li>Keep <strong>Single tenant</strong> option selected for this example.</li>
+        <li>Click <strong>Register</strong>.</li>
+    </ol>
+</body>
+</html>
+
+![image](https://github.com/user-attachments/assets/0f763300-0b57-49a9-8035-3d624ccf8234)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+<body>
+    <p>Azure AD - Set App Permissions</p>
+    <p>Now, it is time to set the permissions.</p>
+    <ol start="6">
+        <li>Move to <strong>API permissions</strong> section in the left tree menu.</li>
+        <li>Click on <strong>+ Add permission</strong>.</li>
+        <li>Ensure you are in the <strong>Microsoft APIs</strong> tab.</li>
+        <li>Select: <strong>Microsoft Graph</strong>.</li>
+        <li>Select: <strong>Delegated permissions</strong>.</li>
+        <li>In the <strong>Select permissions</strong> search field, search for <em>SMTP</em> and select <strong>SMTP.Send</strong>.</li>
+        <li>Click on <strong>Add permissions</strong>.</li>
+        <li>You can <strong>Grant admin consent for XXXXXX</strong> on behalf of your users, so they won't be prompted for this.</li>
+    </ol>
+</body>
+</html>
