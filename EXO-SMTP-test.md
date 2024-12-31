@@ -30,5 +30,28 @@ Here an example:
 $msolcred = get-credential
 Send-MailMessage -From smtpuser@contoso.com -To EXOUser2@contoso.com -Subject "SMTP Client Submission PowerShell Test" -Body "SMTP Client Submission." -SmtpServer smtp.office365.com -Credential $msolcred -UseSSL -Port 587 
 ```
+# How to test with a use authentication?
+
+![image](https://github.com/user-attachments/assets/80d41c10-7bb3-417e-8fc8-d22712f0a477)
 
 
+Let's delve deeply into the detailed basis of this publicly available article or procedure.
+
+**_Base on :_**
+
+https://github.com/richfaj/SmtpClientDiag?tab=readme-ov-file  
+
+<p>==========================================================<br>
+<strong>Important:</strong><br>
+Install-Module -Name SmtpClientDiag -MinimumVersion 1.4.0.2 -Scope CurrentUser   
+<strong style="background-color: yellow;">>>>>> Use last version</strong> 
+<a href="https://www.powershellgallery.com/packages/SmtpClientDiag/1.4.0.2">https://www.powershellgallery.com/packages/SmtpClientDiag/1.4.0.2</a><br>
+==========================================================</p>
+
+### 1  Submit mail without credentials. NOT supported by EXO
+
+```PowerShell
+Test-SmtpClientSubmission -From <FromAddress> -To <RecipientAddress> -UseSsl -SmtpServer smtp.contoso.com -Port 25 -Force
+```
+
+https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365#option-1-authenticate-your-device-or-application-directly-with-a-microsoft-365-or-office-365-mailbox-and-send-mail-using-smtp-auth-client-submission
