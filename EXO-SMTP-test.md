@@ -32,8 +32,7 @@ Send-MailMessage -From smtpuser@contoso.com -To EXOUser2@contoso.com -Subject "S
 ```
 # How to test with a user authentication?
 
-![image](https://github.com/user-attachments/assets/80d41c10-7bb3-417e-8fc8-d22712f0a477)
-
+![image](https://github.com/user-attachments/assets/ff8d56e0-c2ad-4d25-b01d-1da7e5277c9a)
 
 Let's delve deeply into the detailed basis of this publicly available article or procedure.
 
@@ -89,7 +88,7 @@ Test-SmtpClientSubmission -From <FromAddress> -To <RecipientAddress> -UseSsl -Sm
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azure AD - App Registration</title>
+  
 </head>
 <body>
     <h3>AZURE -- Azure AD - App Registration</h3>
@@ -127,3 +126,29 @@ Test-SmtpClientSubmission -From <FromAddress> -To <RecipientAddress> -UseSsl -Sm
     </ol>
 </body>
 </html>
+
+![image](https://github.com/user-attachments/assets/625a61cd-8be7-4efc-8baf-f17446fa9282)
+
+**Azure AD - Set RedirectUri**
+A redirect URI, or reply URL, is the location where the authorization server sends the user once the app has been successfully authorized and granted an authorization code or access token.
+This value is defined by the Client Application itself, the application provider (or the customer in case of a custom app) needs to provide us with this value.
+While we are adding a RedirectUri in Azure AD app, we need to specify if the Client Application is a Desktop App or a Web App. This value also depends on the application itself.
+In our case, we will be using Powershell + MSAL.ps library to get the access token (More details on https://www.powershellgallery.com/packages/MSAL.PS/4.37.0.0 ). This means that we are using a Desktop app and the RedirectUri used by MSAL.ps library for Authorization Code flow is:
+
+![image](https://github.com/user-attachments/assets/eaa47f4d-a858-4afa-b791-e6080f8e1d0d)
+
+In this procedure select this option:
+
+![image](https://github.com/user-attachments/assets/3ff1c314-d428-497b-aad3-a5e7aba5ef66)
+
+**Repro In lab:**
+
+```PowerShell
+$AppID = "25hsy5t5-d17f-475f-bb95-1111111111"
+$TenantID = "25hsy5t5-d17f-475f-bb95-1111111111"
+Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -UseSsl -SmtpServer smtp.office365.com -Port 587 -UserName EXOUser1@contoso.com -ClientId $AppID -TenantId $TenantID
+```
+![image](https://github.com/user-attachments/assets/6b173446-cf0a-432b-b9a0-c1155395ef9f)
+
+![image](https://github.com/user-attachments/assets/04683136-87eb-480b-b6a2-295b2b384f3b)
+
