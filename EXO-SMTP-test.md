@@ -276,3 +276,22 @@ Add-MailboxPermission -Identity "exouser1@contoso.com" -User $EXOServicePrincipa
 #Test
 Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -UseSsl -SmtpServer smtp.office365.com -Port 587 -UserName EXOUser1@contoso.com -ClientId $AppID -TenantId $TenantID -ClientSecret $cliensecrer
 ```
+![image](https://github.com/user-attachments/assets/77c8c931-3fda-40a0-92b3-0399bee6a396)
+
+<p>==========================================================<br>
+
+**More Information:**
+
+![image](https://github.com/user-attachments/assets/de0fe0f9-6d47-40f8-9d17-8e9f6f300301)
+
+_For EXO:_
+
+https://github.com/richfaj/SmtpClientDiag?tab=readme-ov-file  
+https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth   >>>> not Clear
+https://www.powershellgallery.com/packages/SmtpClientDiag/1.2.0.4
+
+_For Azure (NO EntraID)_
+
+https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/email/send-email-smtp/smtp-authentication
+https://techcommunity.microsoft.com/t5/azure-communication-services/send-emails-via-smtp-relay-with-azure-communication-services/ba-p/4175396
+
