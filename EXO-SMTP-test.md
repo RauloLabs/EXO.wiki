@@ -32,7 +32,7 @@ Send-MailMessage -From smtpuser@contoso.com -To EXOUser2@contoso.com -Subject "S
 ```
 # How to test with a user authentication?
 
-![image](https://github.com/user-attachments/assets/ff8d56e0-c2ad-4d25-b01d-1da7e5277c9a)
+![image](https://github.com/user-attachments/assets/1dbfb620-9e08-46b8-9817-e5b0481cd0f7)
 
 Let's delve deeply into the detailed basis of this publicly available article or procedure.
 
@@ -71,7 +71,7 @@ Repro In lab:
 $msolcred = get-credential
 Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -UseSsl -SmtpServer smtp.office365.com -Port 587 -Credential $msolcred
 ```
-![image](https://github.com/user-attachments/assets/6bd3680c-9cc6-4338-8273-fea040c2c078)
+![image](https://github.com/user-attachments/assets/ff8d56e0-c2ad-4d25-b01d-1da7e5277c9a)
 
 <p>==========================================================<br>
 
@@ -152,3 +152,10 @@ Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -U
 
 ![image](https://github.com/user-attachments/assets/04683136-87eb-480b-b6a2-295b2b384f3b)
 
+<p>==========================================================<br>
+
+4  Submit mail using modern authentication (Application Authentication).### 
+
+Test-SmtpClientSubmission -From <FromAddress> -To <RecipientAddress> -UseSsl -SmtpServer smtp.contoso.com -Port 587 -UserName <MailboxSmtp> <p><mark> -ClientId 9954180a-16f4-4683-aaaaaaaaaaaa -TenantId 1da8c747-60dd-4404-8418-aaaaaaaaaaaa -ClientSecret <SecureString></mark></p>
+
+<p><mark>The Send-MailMessage cmdlet is obsolete. This cmdlet doesn't guarantee secure connections to SMTP servers. While there is no immediate replacement available in PowerShell, we recommend you do not use Send-MailMessage.</mark></p>
