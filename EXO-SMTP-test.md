@@ -154,8 +154,125 @@ Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -U
 
 <p>==========================================================<br>
 
-4  Submit mail using modern authentication (Application Authentication).### 
+### 4  Submit mail using modern authentication (Application Authentication).
 
-Test-SmtpClientSubmission -From <FromAddress> -To <RecipientAddress> -UseSsl -SmtpServer smtp.contoso.com -Port 587 -UserName <MailboxSmtp> <p><mark> -ClientId 9954180a-16f4-4683-aaaaaaaaaaaa -TenantId 1da8c747-60dd-4404-8418-aaaaaaaaaaaa -ClientSecret <SecureString></mark></p>
+<p>Test-SmtpClientSubmission -From <FromAddress> -To <RecipientAddress> -UseSsl -SmtpServer smtp.contoso.com -Port 587 -UserName <MailboxSmtp> <mark> -ClientId 9954180a-16f4-4683-aaaaaaaaaaaa -TenantId 1da8c747-60dd-4404-8418-aaaaaaaaaaaa -ClientSecret <SecureString></mark></p>
 
-<p><mark>The Send-MailMessage cmdlet is obsolete. This cmdlet doesn't guarantee secure connections to SMTP servers. While there is no immediate replacement available in PowerShell, we recommend you do not use Send-MailMessage.</mark></p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+</head>
+<body>
+    <h4>Client App - Consume the token against EXO via SMTP</h4>
+    <p>In this example, we will be using the following PS module since it allows us to use our own Access Token.</p>
+    <p><a href="https://github.com/richfaj/SmtpClientDiag/releases">https://github.com/richfaj/SmtpClientDiag/releases</a></p>
+    <p>Also, this module generates a very useful SMTP log in case further troubleshooting is required.</p>
+    <ol>
+        <li>
+            <p>Install the module:</p>
+            <pre><code>Install-Module -Name SmtpClientDiag -MinimumVersion 1.4.0.2 -Scope CurrentUser</code></pre>
+            <p><mark>Use the latest version: </mark><a href="https://www.powershellgallery.com/packages/SmtpClientDiag/1.4.0.2">https://www.powershellgallery.com/packages/SmtpClientDiag/1.4.0.2</a></p>
+        </li>
+        <li>
+            <p>Use the following syntax to send the email:</p>
+            <pre><code>Test-SmtpClientSubmission -From &lt;FromAddress&gt; -To &lt;RecipientAddress&gt; -UseSsl -SmtpServer smtp.contoso.com -Port 587 -UserName &lt;MailboxSmtp&gt; -ClientId 9954180a-16f4-4683-aaaaaaaaaaaa -TenantId 1da8c747-60dd-4404-8418-aaaaaaaaaaaa -ClientSecret &lt;SecureString&gt;</code></pre>
+        </li>
+        <li>
+            <p>Add an app client secret:</p>
+        </li>
+    </ol>
+</body>
+</html>
+
+![image](https://github.com/user-attachments/assets/b085eca6-b6da-40d2-a2ed-231c132b999d)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+</head>
+<body>
+    <p>4. Azure AD - Set App Permissions</p>
+    <ol>
+        <li>Move to the "API permissions" section in the left tree menu.</li>
+        <li>Click on "+ Add permission".</li>
+        <li>Move to the tab "APIs my organization uses".</li>
+        <li>Search for: "Office 365 Exchange Online".</li>
+        <li>Select: "Application permissions".</li>
+        <li>In the "Select permissions" search field, search for <code>SMTP.SendAsApp</code> and select it.</li>
+    </ol>
+    </body>
+</html>
+
+![image](https://github.com/user-attachments/assets/87b43ee4-b14b-4d16-ace5-9b71ae9ec0e3)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+</head>
+<body>
+     <p>5. EXO - Register Service Principal </p>
+    <p>Azure AD app needs to be registered on EXO side as a Service Principal. Then, the Service Principal needs to have FullAccess permissions granted over the mailbox that will be used to send emails.</p>
+    <ol>
+        <li>Connect to EXO PS module.</li>
+        <li>In the same PS console, connect to AzureAD PS module.</li>
+        <li>Run the following script block:</li>
+    </ol>
+    <pre><code>
+Change YourAppName with the correct value in the following cmdlet
+$AADServicePrincipalDetails = Get-AzureADServicePrincipal -SearchString YourAppName
+
+Make sure that only 1 app is returned here
+To do this you can run see if there is only 1 entry in the following variable
+$AADServicePrincipalDetails
+
+The cmdlet below will create the SP in EXO based on the AAD AppId & the AAD ObjectId
+New-ServicePrincipal -AppId $AADServicePrincipalDetails.AppId -ObjectId $AADServicePrincipalDetails.ObjectId -DisplayName "EXO Serviceprincipal for AzureAD App $($AADServicePrincipalDetails.Displayname)"
+
+With the cmdlets below you will grant FullAccess permissions to the SP on the EXO sender mailbox
+$EXOServicePrincipal = Get-ServicePrincipal -Identity "EXO Serviceprincipal for AzureAD App $($AADServicePrincipalDetails.Displayname)"
+Change user@domain.com for the sender mailbox SMTP address in the following cmdlet
+Add-MailboxPermission -Identity "user@domain.com" -User $EXOServicePrincipal.Identity -AccessRights FullAccess
+    </code></pre>
+    <p>A successful response would be something like:</p>
+    <pre><code>
+250 2.0.0 OK &lt;PAWPR10MB734444D94131CAA8E0151765F28DA@PAWPR10MB7344.EURPRD10.PROD.OUTLOOK.COM&gt; [Hostname=PAWPR10MB7344.EURPRD10.PROD.OUTLOOK.COM]
+    </code></pre>
+</body>
+</html>
+
+**Repro in Lab:**
+
+```PowerShell
+$AppID = "258fec5c-d17f-xxxxxx-1233-xxxxxxxxxxxx"
+$TenantID = "e41f9eca-xxxxxxx-4204-1234-xxxxxxxxxxxxxxx"
+$cliensecrer = (ConvertTo-SecureString -String "nVU8Q~XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" -AsPlainText -Force)
+
+Connect-AzureArni
+#Change YourAppName with the correct value in the following cmdlet
+$AADServicePrincipalDetails = Get-AzureADServicePrincipal -SearchString "SMTP - Auth Code - Readiness"
+
+#Make sure that only 1 app is returned here
+#To do this you can run see if there is only 1 entry in the following variable
+$AADServicePrincipalDetails
+
+#The cmdlet below will create the SP in EXO based on the AAD AppId & the AAD ObjectId
+New-ServicePrincipal -AppId $AADServicePrincipalDetails.AppId -ObjectId $AADServicePrincipalDetails.ObjectId -DisplayName "EXO Serviceprincipal for AzureAD App $($AADServicePrincipalDetails.Displayname)"
+
+#With the cmdlets below you will grant FullAccess permissions to the SP on the EXO sender mailbox
+$EXOServicePrincipal = Get-ServicePrincipal -Identity "EXO Serviceprincipal for AzureAD App $($AADServicePrincipalDetails.Displayname)"
+
+#Change user@domain.com for the sender mailbox SMTP address in the following cmdlet
+Add-MailboxPermission -Identity "exouser1@contoso.com" -User $EXOServicePrincipal.Identity -AccessRights FullAccess
+
+#Test
+Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -UseSsl -SmtpServer smtp.office365.com -Port 587 -UserName EXOUser1@contoso.com -ClientId $AppID -TenantId $TenantID -ClientSecret $cliensecrer
+```
