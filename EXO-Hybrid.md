@@ -56,3 +56,9 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 </ul>
 
 Reff: https://learn.microsoft.com/en-us/exchange/hybrid-deployment-prerequisites
+
+what is the supported version on HCW relatred with wondows:
+https://learn.microsoft.com/en-us/exchange/plan-and-deploy/supportability-matrix?view=exchserver-2019 
+
+
+
