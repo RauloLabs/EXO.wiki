@@ -16,8 +16,6 @@
 
 Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 
-<h2>Prerequisites for Hybrid Deployment</h2>
-
 ![image](https://github.com/user-attachments/assets/384fd3d8-e7de-4b74-b6f2-3b7688f2f390)
 
 <!DOCTYPE html>
@@ -25,8 +23,7 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hybrid Deployment Prerequisites</title>
-</head>
+    </head>
 <body>
     <h1>Hybrid Deployment Prerequisites</h1>
     <ul>
@@ -38,6 +35,11 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
     <p>For more details, visit the <a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment-prerequisites">official documentation</a>.</p>
 </body>
 </html>
+
+ <h1>HCW, Showtime!!!</h1>
+
+![image](https://github.com/user-attachments/assets/ae33e18e-41d8-4068-aed3-e5be750a328b)
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -114,8 +116,7 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HCW Classic or Modern</title>
-</head>
+    </head>
 <body>
     <h2>8.HCW Classic or Modern?????</h2>
     <p>Your organization is planning to migrate to Exchange Online but wants to maintain some on-premises Exchange servers for specific workloads.</p>
@@ -151,8 +152,7 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HCW Classic or Modern</title>
-</head>
+    </head>
 <body>
     <h2>9.1WOW!!! What's means Choose Exchange Hybrid Configuration???????????????????</h2>
 
@@ -191,3 +191,5 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
     <p><a href="https://learn.microsoft.com/en-us/exchange/plan-and-deploy/supportability-matrix?view=exchserver-2019">Read more</a></p>
 </body>
 </html>
+
+![image](https://github.com/user-attachments/assets/6a9ed503-f355-4ad2-8ead-403085bd5208)
