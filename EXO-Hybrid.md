@@ -20,45 +20,174 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 
 ![image](https://github.com/user-attachments/assets/384fd3d8-e7de-4b74-b6f2-3b7688f2f390)
 
-<h3>On-Premises Exchange Organization</h3>
-<ul>
-  <li><strong>Exchange Server Version</strong>: The version of Exchange you have installed determines the hybrid deployment version you can install. Typically, you should configure the newest hybrid deployment version supported in your organization.</li>
-  <li><strong>Latest Updates</strong>: Ensure your Exchange servers have the latest Cumulative Update (CU) or Update Rollup (RU) installed.</li>
-  <li><strong>Server Roles</strong>: Depending on your Exchange version, you need specific server roles installed:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Deployment Prerequisites</title>
+</head>
+<body>
+    <h1>Hybrid Deployment Prerequisites</h1>
     <ul>
-      <li><strong>Exchange 2016 and newer</strong>: At least one Mailbox server.</li>
-      <li><strong>Exchange 2013</strong>: At least one instance of Mailbox and Client Access server roles.</li>
-      <li><strong>Exchange 2010</strong>: At least one instance of Mailbox, Hub Transport, and Client Access server roles.</li>
+        <li><strong>On-premises Exchange Organization:</strong> The version of Exchange installed determines the hybrid deployment version you can install. Typically, you should configure the newest hybrid deployment version supported in your organization.</li>
+        <li><strong>Exchange Server Releases:</strong> Hybrid deployments require the latest Cumulative Update (CU) or Update Rollup (RU) for your version of Exchange. The immediately previous release is also supported.</li>
+        <li><strong>Exchange Server Roles:</strong> The required server roles depend on the version of Exchange installed. For Exchange 2016 and newer, at least one Mailbox server is needed. For Exchange 2013, both Mailbox and Client Access server roles are required. Exchange 2010 requires Mailbox, Hub Transport, and Client Access server roles.</li>
+        <li><strong>Edge Transport Servers:</strong> Hybrid deployments support Exchange servers running the Edge Transport server role, which should be deployed in a perimeter network.</li>
     </ul>
-  </li>
-</ul>
+    <p>For more details, visit the <a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment-prerequisites">official documentation</a>.</p>
+</body>
+</html>
 
-<h3>Certificates</h3>
-<ul>
-  <li><strong>SSL Certificates</strong>: You need a valid SSL certificate from a trusted Certificate Authority (CA) installed on your on-premises Exchange servers.</li>
-</ul>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+<body>
+    <h2>1.Permissions</h2>
+    <p><strong>What permissions do I need to run the Exchange Hybrid Configuration Wizard?</strong></p>
+    <p>To run the Exchange Hybrid Configuration Wizard (HCW), you'll need specific permissions for both your on-premises Exchange environment and Exchange Online:</p>
+    <h3>On-premises Exchange:</h3>
+    <p>The account must be a member of the Organization Management role group.</p>
+    <h3>Exchange Online:</h3>
+    <p>Global admin permissions are required if you're configuring Exchange hybrid for the first time.</p>
+    <p>These permissions ensure that the HCW can access and configure both environments properly. If you need more detailed information, you can check out the Microsoft documentation.</p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-configuration-wizard">Read more</a></p>
+    <h2>2.Roles EXOP</h2>
+    <p><strong>In which Exchange role server must I run HCW?</strong></p>
+    <p>It is not defined. You should run the Hybrid Configuration Wizard (HCW) on a server with the Mailbox role. For Exchange 2016 and newer versions, this is the only required role. If you're using Exchange 2013, ensure the server has both the Mailbox and Client Access roles, but the wizard could be executed in a Windows Join domain.</p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment-prerequisites">Read more</a></p>
+    <h2>3.PowerShell</h2>
+    <p><strong>Is it possible to see all PowerShell commands that HCW runs?</strong></p>
+    <p>Yes, all documented here:</p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-configuration-wizard-choose-configuration-feature">Read more</a></p>
+    <h2>4.Download</h2>
+    <p><strong>From where can we download the HCW?</strong></p>
+    <p><a href="https://aka.ms/hybridwizard">Download here</a></p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/deploy-hybrid#use-the-exchange-admin-center-and-hybrid-configuration-wizard-to-create-a-full-classic-hybrid-deployment">Read more</a></p>
+    <h2>5.Network</h2>
+    <p><strong>Which port must I open before running HCW?</strong></p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment-prerequisites#hybrid-deployment-protocols-ports-and-endpoints">Read more</a></p>
+    <p>The ports required for mail flow and client connectivity in your on-premises Exchange organization not related to the hybrid configuration are described in Network ports for clients and mail flow in Exchange.</p>
+</body>
+</html>
 
-<h3>Network Configuration</h3>
-<ul>
-  <li><strong>Firewall Rules</strong>: Configure your firewall to allow traffic between your on-premises Exchange servers and Exchange Online.</li>
-  <li><strong>DNS Records</strong>: Update DNS records to support mail flow and Autodiscover services.</li>
-</ul>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCW Versions</title>
+</head>
+<body>
+    <h2>6. HCW version????</h2>
 
-<h3>Microsoft 365 or Office 365 Requirements</h3>
-<ul>
-  <li><strong>Subscription</strong>: Ensure you have the appropriate Microsoft 365 or Office 365 subscription that includes Exchange Online.</li>
-</ul>
+![image](https://github.com/user-attachments/assets/b7fcd0a2-cb44-433e-b003-bd4e2e166a5a)
 
-<h3>Additional Considerations</h3>
-<ul>
-  <li><strong>Hybrid Configuration Wizard</strong>: Use the Hybrid Configuration wizard to configure the hybrid deployment.</li>
-  <li><strong>Active Directory</strong>: Ensure your Active Directory environment is properly configured and synchronized with Azure AD.</li>
-</ul>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCW Minimal and Full Configurations</title>
+</head>
+<body>
+    <h2>7.HCW Minimal and Full Configurations</h2>
+    <h3>Minimal Hybrid Configuration</h3>
+    <p><strong>Purpose:</strong> Primarily for mailbox migration and basic administration.</p>
+    <p><strong>Features:</strong> Excludes secure email configurations and Exchange Federation features like free/busy information.</p>
+    <p><strong>Setup:</strong> Simpler and faster to set up, suitable for organizations that only need basic hybrid functionality.</p>
+    <p><a href="https://techcommunity.microsoft.com/blog/exchange/hcw-improvement-the-minimal-hybrid-configuration-option/605072">Read more</a></p>
+    <h3>Full Hybrid Configuration</h3>
+    <p><strong>Purpose:</strong> Provides a more comprehensive integration between on-premises Exchange and Exchange Online.</p>
+    <p><strong>Features:</strong> Includes secure email configurations, Exchange Federation features, cross-premises mail tips, and multi-mailbox search.</p>
+    <p><strong>Setup:</strong> More complex and time-consuming, but offers a richer set of features for long-term coexistence.</p>
+    <p>Choosing between the two depends on your organization's needs. If you only need to migrate mailboxes and perform basic administration, Minimal Hybrid might be sufficient. For a more integrated experience with additional features, Full Hybrid is the way to go.</p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-configuration-wizard-options">Read more</a></p>
+</body>
+</html>
 
-Reff: https://learn.microsoft.com/en-us/exchange/hybrid-deployment-prerequisites
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCW Classic or Modern</title>
+</head>
+<body>
+    <h2>8.HCW Classic or Modern?????</h2>
+    <p>Your organization is planning to migrate to Exchange Online but wants to maintain some on-premises Exchange servers for specific workloads.</p>
+    <h3>Classic Hybrid Configuration:</h3>
+    <p><strong>Example Use Case:</strong> You need comprehensive integration with features like cross-premises mail tips, multi-mailbox search, and secure email configurations.</p>
+    <p><strong>Setup:</strong> You opt for Full Hybrid Configuration to ensure all these features are available. This requires more manual setup and management but provides a richer set of functionalities.</p>
+    <h3>Modern Hybrid Configuration:</h3>
+    <p><strong>Example Use Case:</strong> You want a simpler setup process with essential hybrid features, focusing on mailbox migration and basic administration.</p>
+    <p><strong>Setup:</strong> You choose Minimal Hybrid Configuration using the Hybrid Agent, which streamlines the setup process and reduces complexity. This is ideal for organizations that need basic hybrid functionality without extensive manual configuration.</p>
+    <p>In summary, if your organization needs a full-featured hybrid environment with extensive integration, Classic Hybrid Configuration is the way to go. If you prefer a simpler setup with essential features, Modern Hybrid Configuration is more suitable.</p>
+</body>
+</html>
 
-what is the supported version on HCW relatred with wondows:
-https://learn.microsoft.com/en-us/exchange/plan-and-deploy/supportability-matrix?view=exchserver-2019 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCW Log Information</title>
+</head>
+<body>
+    <h2>9.Is there a log??</h2>
+    <p>Yes, hosted on %UserProfile%\AppData\Roaming\Microsoft\Exchange Hybrid Configuration.</p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-configuration-wizard#hybrid-deployment-configuration-changes">Read more</a></p>
+    <p>When you press F12 in the HCW, several Diagnostic Tools appear, including an option to connect to Exchange Online PowerShell. This is an old option that uses RPS, but it has not yet been removed from the HCW. We plan on removing it in a later update.</p>
+</body>
+</html>
 
+![image](https://github.com/user-attachments/assets/6c5d6957-97cc-459a-91b6-8935950b87d5)
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCW Classic or Modern</title>
+</head>
+<body>
+    <h2>9.1WOW!!! What's means Choose Exchange Hybrid Configuration???????????????????</h2>
 
+![image](https://github.com/user-attachments/assets/c7766898-91cd-4b97-93ed-7972af94bccc)
+
+[![image](https://github.com/user-attachments/assets/67d2208d-fe21-4126-a10f-638efc213399)](https://learn.microsoft.com/en-us/Exchange/hybrid-configuration-wizard-choose-configuration-feature)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCW Information</title>
+</head>
+<body>
+    <h2>10.Do I need a valid certificate?</h2>
+    <p>Yes and public. You cannot use a private certificate for the Hybrid Configuration Wizard (HCW) in an Exchange hybrid deployment. The HCW requires a certificate issued by a trusted third-party Certificate Authority (CA) to ensure secure communication between your on-premises Exchange environment and Exchange Online.</p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/certificate-requirements">Read more</a></p>
+    <h2>11.Is it possible to set an Inbound connector in O365 during the HCW setup?</h2>
+    <p>No, and this could generate tenant attribution issues:</p>
+    <p>Using an inbound connector based on IP address during the Hybrid Configuration Wizard (HCW) setup can potentially cause tenant attribution issues. This happens when the IP address or certificate used by your on-premises server matches that of another tenant's inbound connector.</p>
+    <h3>Tenant Attribution Issues</h3>
+    <ul>
+        <li>Relay Access Denied: You might encounter errors like "550 5.7.64 TenantAttribution; Relay Access Denied SMTP".</li>
+        <li>Misattribution: Emails could be attributed to the wrong tenant if another tenant has an inbound connector with the same IP address or certificate.</li>
+    </ul>
+    <h3>Resolution Steps</h3>
+    <ul>
+        <li>Rerun HCW: Update the inbound connector to ensure it correctly matches your on-premises server.</li>
+        <li>Verify Configuration: Ensure the IP address or certificate specified in the inbound connector is unique to your tenant.</li>
+        <li>Check Logs: Enable logging on the send connector to verify the correct IP address or certificate is being used.</li>
+    </ul>
+    <p><a href="https://techcommunity.microsoft.com/blog/exchange/demystifying-and-troubleshooting-hybrid-mail-flow-when-is-a-message-internal/1420838">Read more</a></p>
+    <h2>12.What is the supported version on HCW related with Windows?</h2>
+    <p>It is related to the EXOP OS version, as we can see HCW is possible to run in a W10.</p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/plan-and-deploy/supportability-matrix?view=exchserver-2019">Read more</a></p>
+</body>
+</html>
