@@ -193,3 +193,24 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 </html>
 
 ![image](https://github.com/user-attachments/assets/6a9ed503-f355-4ad2-8ead-403085bd5208)
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Agent</title>
+</head>
+<body>
+    <h2>13. Hybrid Agent??????</h2>
+    <p>The Hybrid Agent removes some of the challenges you might face when you configure an Exchange Hybrid environment. The Agent, which is built on the same technology as the Microsoft Entra Application Proxy, removes some of the configuration requirements for Hybrid. For example:</p>
+    <ul>
+        <li>External DNS entries.</li>
+        <li>Certificate updates.</li>
+        <li>Inbound network connections through your firewall to enable Exchange hybrid features.</li>
+    </ul>
+    <p>The Hybrid Agent supports Free/Busy sharing and mailbox migrations, directory synchronization, and other hybrid features.</p>
+    <a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/hybrid-agent">Learn more</a>
+</body>
+</html>
