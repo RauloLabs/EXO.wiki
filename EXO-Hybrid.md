@@ -200,8 +200,7 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hybrid Agent</title>
-</head>
+   </head>
 <body>
     <h2>13. Hybrid Agent??????</h2>
     <p>The Hybrid Agent removes some of the challenges you might face when you configure an Exchange Hybrid environment. The Agent, which is built on the same technology as the Microsoft Entra Application Proxy, removes some of the configuration requirements for Hybrid. For example:</p>
@@ -214,3 +213,49 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
     <a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/hybrid-agent">Learn more</a>
 </body>
 </html>
+
+
+<!-- Free bussy -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   </head>
+<body>
+    <h1>Trust Relationship and Schedule Free Busy >> <mark><i><u>the spider web</u></i></mark</h1>
+    <p>In a hybrid Exchange environment, "schedule free/busy" refers to the ability to share calendar availability information between users in an on-premises Exchange organization and users in Exchange Online. This feature allows users in both environments to view each other's calendars as if they were part of the same organization, making scheduling meetings and resources more efficient.</p>
+    <h2>Key Components for Free/Busy Sharing in Hybrid Environments</h2>
+    <h3>Federation Trust:</h3>
+    <p>A federation trust is established between the on-premises Exchange organization and Microsoft Entra ID (formerly Azure AD). This trust acts as a broker to exchange free/busy information between the two environments.</p>
+    <p>The <mark>Hybrid Configuration wizard</mark> automatically checks for an existing federation trust and creates one if necessary.</p>
+    <h3>Organization Relationships:</h3>
+    <p>Organization relationships define the level of free/busy information shared between the on-premises Exchange and Exchange Online organizations.</p>
+    <p>These relationships are configured automatically by the <mark>Hybrid Configuration wizard</mark>, but can be manually adjusted to change the access level of shared information.</p>
+    <h2>Benefits of Free/Busy Sharing</h2>
+    <ul>
+        <li><strong>Improved Scheduling:</strong> Users can view each other's availability, making it easier to schedule meetings and resources.</li>
+        <li><strong>Seamless Integration:</strong> The <mark>hybrid setup</mark> ensures that users in both environments can interact as if they were in the same physical organization.</li>
+    </ul>
+    <h2>Troubleshooting Free/Busy Issues</h2>
+    <p>If there are issues with free/busy sharing, Microsoft provides a detailed troubleshooting guide. Common issues include:</p>
+    <ul>
+        <li>Cloud users unable to see on-premises users' free/busy information.</li>
+        <li>On-premises users unable to see cloud users' free/busy information.</li>
+    </ul>
+    <p>The troubleshooting process involves verifying Autodiscover resolution, checking firewall settings, and ensuring proper configuration of federation trusts and organization relationships.</p>
+    <p>Personally, the best document included ice example and code error is this following one and do not make sense enter in deep details in my document, just let's read this following one:</p>
+    <ul>
+        <li><a href="https://techcommunity.microsoft.com/blog/exchange/demystifying-hybrid-freebusy-finding-errors-and-troubleshooting/607727">Demystifying Hybrid Free/Busy: Finding Errors and Troubleshooting</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/exchange/troubleshoot/calendars/troubleshoot-freebusy-issues-in-exchange-hybrid">Troubleshoot Free/Busy Issues in Exchange Hybrid</a></li>
+    </ul>
+    <p>We have the Troubleshooter script as well:</p>
+    <ul>
+        <li><a href="https://microsoft.github.io/CSS-Exchange/Diagnostics/FreeBusyChecker/FreeBusyChecker/">FreeBusyChecker</a></li>
+    </ul>
+</body>
+</html>
+
+![image](https://github.com/user-attachments/assets/2277d27c-6a57-4af3-a19e-b434915437fb)
