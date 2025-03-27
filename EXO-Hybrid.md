@@ -81,8 +81,7 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HCW Versions</title>
-</head>
+   </head>
 <body>
     <h2>6. HCW version????</h2>
 
@@ -135,8 +134,7 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HCW Log Information</title>
-</head>
+    </head>
 <body>
     <h2>9.Is there a log??</h2>
     <p>Yes, hosted on %UserProfile%\AppData\Roaming\Microsoft\Exchange Hybrid Configuration.</p>
