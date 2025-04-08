@@ -281,3 +281,24 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 </html>
 
 ![image](https://github.com/user-attachments/assets/2277d27c-6a57-4af3-a19e-b434915437fb)
+
+<body>
+    <h2>1.Troubleshooting Schedule Free busy:</h2>
+    <p>In the most common scenario the problem is Network connection, keep in mind previous point (5.Network).
+       Just to emulate a problem, I've close the network connection with my On-prem server.
+        On a fiddler trace or HAR, we can filter for the user that we're trying the get the availability (in my case Onprem01@contoso.com):</p>
+ <p>On below image, we can see the graph call and <mark>return a http200 request</mark>with a valid Bearer Toke, however there is a message error: </p>
+<body>
+
+![image](https://github.com/user-attachments/assets/f77fa7b4-f095-4408-94a7-c8bc3e4397c3)
+
+![image](https://github.com/user-attachments/assets/26257035-318f-490a-9edd-7c506d2f4f48)
+
+<h3>Now, let's open the FW ports and Ips:</h3>
+
+![image](https://github.com/user-attachments/assets/d6667c89-3252-427e-bf2a-5d2c9f42ea70)
+
+![image](https://github.com/user-attachments/assets/c46fc6cf-8d22-43a6-84f4-fcd010529e31)
+
+
+
