@@ -72,7 +72,8 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
     <h2>5.Network</h2>
     <p><strong>Which port must I open before running HCW?</strong></p>
     <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment-prerequisites#hybrid-deployment-protocols-ports-and-endpoints">Read more</a></p>
-    <p>The ports required for mail flow and client connectivity in your on-premises Exchange organization not related to the hybrid configuration are described in Network ports for clients and mail flow in Exchange.</p>
+    <p>You need to configure the following protocols, ports, and connection endpoints in the firewall that protects your on-premises organization as described in the following table.</p>
+<p>The related Microsoft 365 and Office 365 endpoints are vast, ever-changing, and aren't listed here. Instead, see the sections Exchange Online and Microsoft 365 Common and Office Online in <mark>[Microsoft 365 and Office 365 URLs and IP address ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges)</mark> to identify the endpoints for each port listed here.</p>
 </body>
 </html>
 
@@ -92,7 +93,6 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HCW Minimal and Full Configurations</title>
 </head>
 <body>
     <h2>7.HCW Minimal and Full Configurations</h2>
@@ -137,7 +137,7 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
     </head>
 <body>
     <h2>9.Is there a log??</h2>
-    <p>Yes, hosted on %UserProfile%\AppData\Roaming\Microsoft\Exchange Hybrid Configuration.</p>
+    <p>Yes, hosted on <mark>%UserProfile%\AppData\Roaming\Microsoft\Exchange Hybrid Configuration.</mark></p>
     <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-configuration-wizard#hybrid-deployment-configuration-changes">Read more</a></p>
     <p>When you press F12 in the HCW, several Diagnostic Tools appear, including an option to connect to Exchange Online PowerShell. This is an old option that uses RPS, but it has not yet been removed from the HCW. We plan on removing it in a later update.</p>
 </body>
@@ -154,17 +154,18 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 <body>
     <h2>9.1WOW!!! What's means Choose Exchange Hybrid Configuration???????????????????</h2>
 
+ <p>During a rerun of the HCW, administrators don't require many first-time configurations that HCW does. HCW doesn't allow skipping of any configurations, which resets many custom configurations done after previous HCW run. This behavior sometimes leads to a bad Exchange Server hybrid configuration state. <mark>You can skip many of the steps</mark>, which are not needed for existing hybrid configurations by using the newly introduced Choose Exchange Hybrid Configuration feature. </p>
+
 ![image](https://github.com/user-attachments/assets/c7766898-91cd-4b97-93ed-7972af94bccc)
 
-[![image](https://github.com/user-attachments/assets/67d2208d-fe21-4126-a10f-638efc213399)](https://learn.microsoft.com/en-us/Exchange/hybrid-configuration-wizard-choose-configuration-feature)
+<p><a href="https://learn.microsoft.com/en-us/Exchange/hybrid-configuration-wizard-choose-configuration-feature">Choose Exchange Hybrid Configuration</a></p>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HCW Information</title>
-</head>
+ </head>
 <body>
     <h2>10.Do I need a valid certificate?</h2>
     <p>Yes and public. You cannot use a private certificate for the Hybrid Configuration Wizard (HCW) in an Exchange hybrid deployment. The HCW requires a certificate issued by a trusted third-party Certificate Authority (CA) to ensure secure communication between your on-premises Exchange environment and Exchange Online.</p>
