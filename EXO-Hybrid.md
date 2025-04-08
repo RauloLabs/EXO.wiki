@@ -287,7 +287,7 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
     <p>In the most common scenario the problem is Network connection, keep in mind previous point (5.Network).
        Just to emulate a problem, I've close the network connection with my On-prem server.
         On a fiddler trace or HAR, we can filter for the user that we're trying the get the availability (in my case Onprem01@contoso.com):</p>
- <p>On below image, we can see the graph call and <mark>return a http200 request</mark>with a valid Bearer Toke, however there is a message error: </p>
+ <p>On below image, we can see calendar call and <mark>return a http200 request</mark>with a valid Bearer Toke, _however _there is a message error: </p>
 <body>
 
 ![image](https://github.com/user-attachments/assets/f77fa7b4-f095-4408-94a7-c8bc3e4397c3)
@@ -300,5 +300,8 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
 
 ![image](https://github.com/user-attachments/assets/c46fc6cf-8d22-43a6-84f4-fcd010529e31)
 
+<p>Now we cann se the availability and from fiddler trace and OWA: </p>
+
+![image](https://github.com/user-attachments/assets/6f5f668a-48c4-403b-b3e6-e680b3a82062)
 
 
