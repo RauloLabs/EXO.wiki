@@ -212,6 +212,29 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
     <a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/hybrid-agent">Learn more</a>
 </body>
 </html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Troubleshooting HCW</title>
+</head>
+<body>
+    <h2>14. Troubleshooting HCW</h2>
+    <p>In some scenarios, when run HCW in a Non new environment, the hybrid connector creation could be prompt this waning:</p>
+</body>
+</html>
+
+![image](https://github.com/user-attachments/assets/df9327a8-4363-4663-b640-d46e1c760780)
+
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <p>You can set this manually or check the configuration following this document, <mark>or run again HCW, the second time the wizard will found the connector and won't failed:</mark></p>
+    <p>Configure OAuth authentication between Exchange and Exchange Online organizations.</p>
+    <a href="https://learn.microsoft.com/en-us/exchange/configure-oauth-authentication-between-exchange-and-exchange-online-organizations-exchange-2013-help?redirectedfrom=MSDN">https://learn.microsoft.com/en-us/exchange/configure-oauth-authentication-between-exchange-and-exchange-online-organizations-exchange-2013-help?redirectedfrom=MSDN</a>
+</body>
+</html>
 
 
 <!-- Free bussy -->
