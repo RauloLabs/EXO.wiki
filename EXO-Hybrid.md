@@ -105,8 +105,12 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
     <p><strong>Purpose:</strong> Provides a more comprehensive integration between on-premises Exchange and Exchange Online.</p>
     <p><strong>Features:</strong> Includes secure email configurations, Exchange Federation features, cross-premises mail tips, and multi-mailbox search.</p>
     <p><strong>Setup:</strong> More complex and time-consuming, but offers a richer set of features for long-term coexistence.</p>
-    <p>Choosing between the two depends on your organization's needs. If you only need to migrate mailboxes and perform basic administration, Minimal Hybrid might be sufficient. For a more integrated experience with additional features, Full Hybrid is the way to go.</p>
-    <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-configuration-wizard-options">Read more</a></p>
+    <p>Choosing between the two depends on your organization's needs. If you only need to migrate mailboxes and perform basic administration, Minimal Hybrid might be sufficient. For a more integrated experience with additional features.</p>
+<p>Full Hybrid is the way to go <mark>(See the comparation table >>> important)</mark>.</p>
+<p>Hybrid Modern Authentication?????</p>
+<p>Hybrid Modern Authentication (HMA) in Microsoft Exchange Server is a feature that allows users to access mailboxes, which are hosted on-premises, by using authorization tokens obtained from the cloud.
+HMA enables Outlook to obtain Access and Refresh OAuth tokens from Microsoft Entra ID, either directly for password hash sync or Pass-Through Auth identities, or from their own Secure Token Service (STS) for federated identities.</p>
+    <p><a href="https://learn.microsoft.com/en-us/exchange/hybrid-configuration-wizard-options">Read more, see the comparation table!!!</a></p>
 </body>
 </html>
 
@@ -235,6 +239,9 @@ Reff: https://learn.microsoft.com/en-us/exchange/exchange-hybrid
     <a href="https://learn.microsoft.com/en-us/exchange/configure-oauth-authentication-between-exchange-and-exchange-online-organizations-exchange-2013-help?redirectedfrom=MSDN">https://learn.microsoft.com/en-us/exchange/configure-oauth-authentication-between-exchange-and-exchange-online-organizations-exchange-2013-help?redirectedfrom=MSDN</a>
 </body>
 </html>
+ <h2>15.Intra Organization Connector (IOC)?????? </h2>
+<p>Intra-Organizational connectors enable features and services between divisions in your Exchange organization. It allows for the expansion of organizational boundaries for features and services across different hosts and network boundaries, such as between Active Directory forests, between on-premises and cloud-based organizations, or between tenants hosted in the same or different datacenters.</p>
+
 
 
 <!-- Free bussy -->
