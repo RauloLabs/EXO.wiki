@@ -242,9 +242,11 @@ HMA enables Outlook to obtain Access and Refresh OAuth tokens from Microsoft Ent
  <h2>15.Intra Organization Connector (IOC)?????? </h2>
 <p>Intra-Organizational connectors enable features and services between divisions in your Exchange organization. It allows for the expansion of organizational boundaries for features and services across different hosts and network boundaries, such as between Active Directory forests, between on-premises and cloud-based organizations, or between tenants hosted in the same or different datacenters.</p>
 
-
+ <a href="https://techcommunity.microsoft.com/blog/exchange/demystifying-hybrid-freebusy-what-are-the-moving-parts/607704">demystifying-hybrid-freebusy-what-are-the-moving-parts/607704</a>
 
 <!-- Free bussy -->
+
+![image](https://github.com/user-attachments/assets/6bac7794-6d07-4384-a9f6-5d359d65a6f9)
 
 
 <!DOCTYPE html>
