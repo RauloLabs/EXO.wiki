@@ -114,6 +114,13 @@ HMA enables Outlook to obtain Access and Refresh OAuth tokens from Microsoft Ent
 </body>
 </html>
 
+<p>Aditional steps for HMA >>> <mark>(Important)</mark>.</p>
+
+![image](https://github.com/user-attachments/assets/e7d49660-a9b7-435e-ae39-1611f9732103)
+
+<p>The Hybrid Configuration Wizard provides the foundational components to prepare the environment for Hybrid Modern Authentication. <b><mark>The additional steps</mark> needed to complete the process for Hybrid Modern Authentication are located here:</b></p>
+ <p><a href="https://learn.microsoft.com/en-us/microsoft-365/enterprise/configure-exchange-server-for-hybrid-modern-authentication?view=o365-worldwide">Read more, How to configure Exchange Server on-premises to use Hybrid Modern Authentication!!!</a></p>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
