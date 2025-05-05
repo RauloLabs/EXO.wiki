@@ -251,9 +251,24 @@ HMA enables Outlook to obtain Access and Refresh OAuth tokens from Microsoft Ent
 
  <a href="https://techcommunity.microsoft.com/blog/exchange/demystifying-hybrid-freebusy-what-are-the-moving-parts/607704">demystifying-hybrid-freebusy-what-are-the-moving-parts/607704</a>
 
+![image](https://github.com/user-attachments/assets/6bac7794-6d07-4384-a9f6-5d359d65a6f9)
+
+ <h3> Federation >>> But do the free busy Outlook or OWA queries services do not use federation to validate the user when two mailboxes are in different locations? Like on-prem and online? </h3>
+
+<h3>How Free/Busy Lookups Work in Hybrid</h3>
+<p>When a user in Exchange Online tries to view the calendar availability (Free/Busy) of a user in Exchange on-premises, or vice versa, the request flows through <mark>Exchange Web Services (EWS) or REST APIs</mark>, depending on the version and configuration.</p>
+
+![image](https://github.com/user-attachments/assets/b2204277-5460-43ec-bc13-375e126f7007)
+
+![image](https://github.com/user-attachments/assets/e3147c38-464b-4d42-9269-c9441714ec7b)
+
+![image](https://github.com/user-attachments/assets/9c36e612-54b3-49a9-a508-0f97c57c543f)
+
+<a href="https://learn.microsoft.com/en-us/exchange/shared-free-busy">Shared free/busy in Exchange hybrid deployments</a>
+
 <!-- Free bussy -->
 
-![image](https://github.com/user-attachments/assets/6bac7794-6d07-4384-a9f6-5d359d65a6f9)
+
 
 
 <!DOCTYPE html>
