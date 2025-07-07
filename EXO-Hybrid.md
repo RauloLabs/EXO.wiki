@@ -336,3 +336,58 @@ HMA enables Outlook to obtain Access and Refresh OAuth tokens from Microsoft Ent
 ![image](https://github.com/user-attachments/assets/6f5f668a-48c4-403b-b3e6-e680b3a82062)
 
 
+<h1>📘 Relationship Between MC676299, EWS Deprecation, and Hybrid Deployments</h1>
+
+![image](https://github.com/user-attachments/assets/06c9c463-c376-4b40-8753-733c9749f725)
+
+
+<h2>🔗 Is There a Direct Relationship?</h2>
+
+<p>Yes. Based on the official Microsoft communication 
+<a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/deploy-dedicated-hybrid-app" target="_blank">
+MC676299: (Updated) Retirement of Exchangestrong>Key Point:</strong><br>
+ 
+</blockquote>
+
+_Exchange Server, used in a hybrid configuration, is affected by this change as it uses the shared Service Principal from Exchange Online (first-party). To accommodate this change, <mark>Exchange Server replaces EWS API calls with REST-based Graph API calls in hybrid scenarios later this year</mark>. This design change involves multiple steps, with the first step being the use of a separate application in Microsoft Entra ID instead of the shared Service Principal._
+
+<h3>🔄 What’s Changing?</h3>
+<ul>
+  <li>Exchange Server will replace EWS API calls with REST-based Graph API calls in hybrid scenarios.</li>
+  <li>This transition is expected to occur later this year.</li>
+  <li>The first step involves using a <strong>dedicated application in Microsoft Entra ID</strong> instead of the shared Service Principal.</li>
+</ul>
+
+<hr>
+
+<h2>📅 When and How?</h2>
+
+![image](https://github.com/user-attachments/assets/2b0322c1-bd53-4696-8427-1d99ecf6a1c8)
+
+<p>For a detailed explanation of the timeline and available options, refer to this blog post:</p>
+<p>
+  👉 <a href="https://techcommunity.microsoft.com/blog/exchange/exchange-server-security-changes-for-hybrid-deployments/4396833" target="_blank">
+  Exchange Server Security Changes for Hybridct of the EWS deprecation.</p>
+
+<hr>
+
+<h2>🧪 Script Execution Example</h2>
+
+<p>The scrip Automatically will ask for Tenant user’s admin and create the application:</p>
+
+![image](https://github.com/user-attachments/assets/f6b223b9-eefa-4ea2-b82f-20a1d45b3f2c)
+
+<p>This process leave a <mark>log</mark> in the same script folder location:</p>
+
+
+<h3>🔐 Registered App in Azure</h3>
+<p>Details about the registered application in Microsoft Entra ID (formerly Azure AD) used for hybrid scenarios are provided in the Microsoft documentation.</p>
+
+![image](https://github.com/user-attachments/assets/847fad80-5ae6-4b5d-946c-eba538c24385)
+
+
+<h3>📊 Sign-In Logs</h3>
+<p>You can verify the app’s usage through sign-in logs, which confirm that the application is actively being used in your environment.</p>
+
+![image](https://github.com/user-attachments/assets/cd37ace4-47f4-4efa-bc9c-09a0f64b6b51)
+
