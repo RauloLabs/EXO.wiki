@@ -227,6 +227,7 @@ Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -U
         <li>Run the following script block:</li>
     </ol>
     <pre><code>
+**This option has been discontinued on Azure Cmdlet migration to Graph, see the Repro lab section to follow actual recommendations.**
 Change YourAppName with the correct value in the following cmdlet
 $AADServicePrincipalDetails = Get-AzureADServicePrincipal -SearchString YourAppName
 
@@ -256,26 +257,26 @@ $AppID = "258fec5c-d17f-xxxxxx-1233-xxxxxxxxxxxx"
 $TenantID = "e41f9eca-xxxxxxx-4204-1234-xxxxxxxxxxxxxxx"
 $cliensecrer = (ConvertTo-SecureString -String "nVU8Q~XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" -AsPlainText -Force)
 
-Connect-AzureArni
+#********
+#Create a SPN sociated to you app
+#New-ServicePrincipal -AppId {Client Application ID in AAD} -ObjectId {Service principal object ID in AAD>>>> **Enterprise applications** | All applications} -DisplayName {name}
+New-ServicePrincipal -AppId 18ef95ax-xxxxx-xxxx-affc-xxxxxxxxxxx -ObjectId 770cd3xxxxxxxx-40f6-xxxxxxxx-xxxxxxxx -DisplayName "SMTPClientsubmissionApp"
+
 #Change YourAppName with the correct value in the following cmdlet
-$AADServicePrincipalDetails = Get-AzureADServicePrincipal -SearchString "SMTP - Auth Code - Readiness"
+$EXOServicePrincipalDetails = Get-ServicePrincipal "SMTPClientsubmissionApp"
 
 #Make sure that only 1 app is returned here
 #To do this you can run see if there is only 1 entry in the following variable
-$AADServicePrincipalDetails
-
-#The cmdlet below will create the SP in EXO based on the AAD AppId & the AAD ObjectId
-New-ServicePrincipal -AppId $AADServicePrincipalDetails.AppId -ObjectId $AADServicePrincipalDetails.ObjectId -DisplayName "EXO Serviceprincipal for AzureAD App $($AADServicePrincipalDetails.Displayname)"
-
-#With the cmdlets below you will grant FullAccess permissions to the SP on the EXO sender mailbox
-$EXOServicePrincipal = Get-ServicePrincipal -Identity "EXO Serviceprincipal for AzureAD App $($AADServicePrincipalDetails.Displayname)"
+$EXOServicePrincipalDetails
 
 #Change user@domain.com for the sender mailbox SMTP address in the following cmdlet
-Add-MailboxPermission -Identity "exouser1@contoso.com" -User $EXOServicePrincipal.Identity -AccessRights FullAccess
+Add-MailboxPermission -Identity "exouser11@contoso.com" -User $EXOServicePrincipalDetails.Identity -AccessRights FullAccess
+get-MailboxPermission -Identity "exouser11@contoso.com" 
 
 #Test
 Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -UseSsl -SmtpServer smtp.office365.com -Port 587 -UserName EXOUser1@contoso.com -ClientId $AppID -TenantId $TenantID -ClientSecret $cliensecrer
 ```
+
 ![image](https://github.com/user-attachments/assets/77c8c931-3fda-40a0-92b3-0399bee6a396)
 
 <p>==========================================================<br>
