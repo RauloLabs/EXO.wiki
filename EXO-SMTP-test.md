@@ -260,18 +260,18 @@ $cliensecrer = (ConvertTo-SecureString -String "nVU8Q~XXXXXXXXXXXXXXXXXXXXXXXXXX
 #********
 #Create a SPN sociated to you app
 #New-ServicePrincipal -AppId {Client Application ID in AAD} -ObjectId {Service principal object ID in AAD>>>> **Enterprise applications** | All applications} -DisplayName {name}
-New-ServicePrincipal -AppId 258fec5c-d17f-xxxxxx-1233-xxxxxxxxxxxx -ObjectId 770cd3xxxxxxxx-40f6-xxxxxxxx-xxxxxxxx -DisplayName "SMTPClientsubmissionApp"
+New-ServicePrincipal -AppId 258fec5c-d17f-xxxxxx-1233-xxxxxxxxxxxx -ObjectId 770cd3xxxxxxxx-40f6-xxxxxxxx-xxxxxxxx -DisplayName "SMTPClientSubmissionApp"
 
 #Change YourAppName with the correct value in the following cmdlet
-$EXOServicePrincipalDetails = Get-ServicePrincipal "SMTPClientsubmissionApp"
+$EXOServicePrincipalDetails = Get-ServicePrincipal "SMTPClientSubmissionApp"
 
 #Make sure that only 1 app is returned here
 #To do this you can run see if there is only 1 entry in the following variable
 $EXOServicePrincipalDetails
 
 #Change user@domain.com for the sender mailbox SMTP address in the following cmdlet
-Add-MailboxPermission -Identity "exouser11@contoso.com" -User $EXOServicePrincipalDetails.Identity -AccessRights FullAccess
-get-MailboxPermission -Identity "exouser11@contoso.com" 
+Add-MailboxPermission -Identity "exouser1@contoso.com" -User $EXOServicePrincipalDetails.Identity -AccessRights FullAccess
+get-MailboxPermission -Identity "exouser1@contoso.com" 
 
 #Test
 Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -UseSsl -SmtpServer smtp.office365.com -Port 587 -UserName EXOUser1@contoso.com -ClientId $AppID -TenantId $TenantID -ClientSecret $cliensecrer
