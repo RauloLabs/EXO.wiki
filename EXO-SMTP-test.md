@@ -260,7 +260,7 @@ $cliensecrer = (ConvertTo-SecureString -String "nVU8Q~XXXXXXXXXXXXXXXXXXXXXXXXXX
 #********
 #Create a SPN sociated to you app
 #New-ServicePrincipal -AppId {Client Application ID in AAD} -ObjectId {Service principal object ID in AAD>>>> **Enterprise applications** | All applications} -DisplayName {name}
-New-ServicePrincipal -AppId 18ef95ax-xxxxx-xxxx-affc-xxxxxxxxxxx -ObjectId 770cd3xxxxxxxx-40f6-xxxxxxxx-xxxxxxxx -DisplayName "SMTPClientsubmissionApp"
+New-ServicePrincipal -AppId 258fec5c-d17f-xxxxxx-1233-xxxxxxxxxxxx -ObjectId 770cd3xxxxxxxx-40f6-xxxxxxxx-xxxxxxxx -DisplayName "SMTPClientsubmissionApp"
 
 #Change YourAppName with the correct value in the following cmdlet
 $EXOServicePrincipalDetails = Get-ServicePrincipal "SMTPClientsubmissionApp"
