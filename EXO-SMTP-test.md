@@ -279,6 +279,20 @@ Test-SmtpClientSubmission -From EXOUser1@contoso.com -To EXOUser2@contoso.com -U
 
 ![image](https://github.com/user-attachments/assets/77c8c931-3fda-40a0-92b3-0399bee6a396)
 
+**Inportant:**
+
+This procedure is defined in this article:
+https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/smtp-app-rbac-onboarding
+However, in this article linked / related with this other one (https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac#supported-protocols) where clearly say that is supported for Graph and EWS protocol:
+
+<img width="876" height="101" alt="image" src="https://github.com/user-attachments/assets/473e55d4-8f7d-4730-93a3-68a19dc9f4ea" />
+
+But it's supported by SMTP as well.
+And remember, when you assign permissions by RBAC / Service Principal,<p><mark> do not needed assign permissions from Azure App side.</mark></p>
+
+<img width="226" height="146" alt="image" src="https://github.com/user-attachments/assets/390c6462-ba63-4912-b2ab-c8b8167c229e" />
+
+
 <p>==========================================================<br>
 
 **More Information:**
