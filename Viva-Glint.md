@@ -63,3 +63,10 @@ There are a few possible scenarios:
 
 * * Users authenticate through Entra ID.
 * * Organizational attributes come from an HR system (Workday, SAP, etc.) and are imported into Viva Glint via CSV or integration.
+
+# Firts Inport:
+
+<img width="800" height="381" alt="image" src="https://github.com/user-attachments/assets/12759e61-69ce-43c0-a370-4fc8107d57a4" />
+
+
+
