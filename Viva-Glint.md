@@ -1,3 +1,5 @@
+# Get started :)
+
 ## What is Viva Glint?
 
 Microsoft Viva Glint is a people analytics and employee engagement solution that uses surveys and reporting to help organizations understand workforce sentiment and drive improvements in employee experience.
